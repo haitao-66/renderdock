@@ -40,7 +40,7 @@ Beta 已开放（免费档 200 渲染/月）。
 
 ## 待办清单
 
-1. 发 Beta 招募帖（marketing/beta-launch-drafts.md）——X 已发 ✅（2026-11-21，@HudsonHaitao 4 条线程，链接见 marketing 文档；发帖脚本 `D:\Cloud code\x-post-playwright.mjs` 可复用，登录态在 `D:\Cloud code\x-chrome-profile`）；Reddit/Indie Hackers 被 IP 拦需换节点；HN 新号养 1-2 周再试；V2EX 稿已备可发
+1. 发 Beta 招募帖（marketing/beta-launch-drafts.md）——X 已发 ✅（2026-11-21 线程 + 每日博客推广队列 `D:\Cloud code\x-post-list.mjs`，每天发一条）；Reddit 已注册（@Mediocre-Art-5805，11-28 时 1/0 karma 养号中，需 20-50 评论分）；HN 已注册但 Show HN 两次被限（11-21、11-28），继续养号一周再试；V2EX 需邀请码；Indie Hackers 出口 403
 2. 推送积压提交（本地 git push，或从服务器推）
 3. ~~发票/证书模板包（方向 B 弹药）~~ ✅ 已建（2026-11-21）：templates/ 三件套 + /templates/ 画廊页，待推送上线
 4. 更多 SEO 文章（已 6 篇：11-21 新增 URL→PDF、MCP 文档输出、模板包上线三篇；选题可继续：证书生成、网页截图 PNG、n8n 工作流案例）

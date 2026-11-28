@@ -87,6 +87,7 @@ Ask me anything — especially roast the pricing.
 ## 5. Hacker News (Show HN)
 
 > 2026-11-21 实测：Reddit / Indie Hackers 被当前出口 IP 拦截（403），HN 可访问。**同日再测：新账号发 Show HN 被临时限制**（HN 官方提示"massive influx"，要求先熟悉社区、积累历史后再发）。策略：账号正常用 1-2 周（浏览、投票、认真评论）后再试。
+> **2026-11-28 重试：仍然限制**（养号一周不够）。继续养：每天在 HN 上认真评论几条、投票，一周后再试。同时用 X 发博客推广推文保持曝光（见第 7 节）。
 
 **Title:** Show HN: RenderDock — one API that turns Markdown into polished PDFs
 
@@ -155,6 +156,20 @@ renderdock.dev （模板包：renderdock.dev/templates）
 想听大家的看法：定价（$19 起）合理吗？输入格式你们会优先用
 Markdown 还是模板 + JSON？
 ```
+
+---
+
+## 7. X 博客推广推文（每日一条队列）
+
+> 用途：HN/Reddit 养号期间保持账号活跃、给站点导流。队列文件 `D:\Cloud code\x-tweets.json`，脚本 `D:\Cloud code\x-post-list.mjs` 每次运行发下一条。每天发一条即可。
+
+1. Markdown to PDF for AI agents — the missing piece between draft and document: https://renderdock.dev/blog/markdown-to-pdf-for-ai-agents/
+2. HTML to PDF API: build it yourself or pay for a renderer? The honest math: https://renderdock.dev/blog/html-to-pdf-api-build-or-buy/
+3. Automated invoice PDFs in n8n — from spreadsheet row to polished document: https://renderdock.dev/blog/automated-invoice-pdfs-in-n8n/
+4. Give your AI agent a render tool (MCP): https://renderdock.dev/blog/mcp-server-for-pdf-generation/
+5. URL to PDF: turning web pages into permanent files: https://renderdock.dev/blog/url-to-pdf-api-archive-screenshots/
+6. Invoice & certificate templates are live — Handlebars + JSON to designed PDFs: https://renderdock.dev/blog/invoice-certificate-templates-api/
+7. Website screenshot API: full-page PNGs without running a browser: https://renderdock.dev/blog/website-screenshot-api-png/
 
 ---
 
