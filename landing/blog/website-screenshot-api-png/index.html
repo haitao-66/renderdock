@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website screenshot API: full-page PNGs without running a browser — RenderDock</title>
+<meta name="description" content="Thumbnails, archives, link previews, dashboards — a website screenshot API turns any public page into a full-page PNG with one request. No Chromium to run, no queue to babysit.">
+<link rel="canonical" href="https://renderdock.dev/blog/website-screenshot-api-png/">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="/">RenderDock</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#demo">Demo</a>
+    <a href="/templates/">Templates</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/docs/">Docs</a>
+    <a class="button button-small" href="/#waitlist">Get early access</a>
+  </nav>
+</header>
+
+<main>
+  <section class="legal">
+    <h1>Website screenshot API: full-page PNGs without running a browser</h1>
+    <p class="last-updated">November 28, 2026</p>
+
+    <p>Every product eventually needs a picture of a web page. Link previews when someone pastes a URL, thumbnails for a dashboard gallery, a visual record of a page before it changes, a competitor's pricing page attached to a report. The hard part was never taking the screenshot — headless browsers are free — it's everything around it.</p>
+
+    <h2>What "screenshot" should mean</h2>
+
+    <p>A screenshot API earns its keep on three details:</p>
+
+    <ul>
+      <li><strong>Full page, not viewport</strong>. The default headless screenshot is 1280×900 of the top of the page. The thing you usually want — the whole page from nav to footer — requires scrolling and stitching, which is exactly the code you didn't want to write.</li>
+      <li><strong>Waiting for the page to settle</strong>. Modern pages render twice: a skeleton, then the real content after the scripts and network calls finish. Capture too early and you get a mostly-empty frame.</li>
+      <li><strong>Real browser fidelity</strong>. Whatever renders the page has to be an actual browser engine, not a parser pretending. Fonts, layouts, and CSS quirks show up immediately in screenshots.</li>
+    </ul>
+
+    <h2>PNG or PDF?</h2>
+
+    <p>PNG is for screens and embedding: thumbnails, previews, app UIs, anything that gets displayed rather than printed. PDF is for documents: A4 pages, page numbers, printing and archiving. The same URL input serves both — the format is just a parameter.</p>
+
+    <pre><code>curl -X POST https://api.renderdock.dev/v1/render \
+  -H "Authorization: Bearer rd_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com", "format": "png", "width": 1200}' \
+  -o page.png</code></pre>
+
+    <p>Set the viewport width with <code>width</code> (desktop, tablet, or a custom size) and the screenshot captures the full page height.</p>
+
+    <h2>Where this fits</h2>
+
+    <ul>
+      <li><strong>Link previews</strong> — generate a thumbnail the moment a URL enters your system and cache it.</li>
+      <li><strong>Change monitoring</strong> — a daily screenshot of a page is a cheap visual diff tool.</li>
+      <li><strong>Reports and dashboards</strong> — a chart is worth a table; a live screenshot is worth a paragraph.</li>
+    </ul>
+
+    <p>URL rendering includes the security bits that matter: private and loopback addresses are refused, DNS rebinding is checked, and credentials in URLs are rejected. The beta is open with 200 renders a month free — enough to screenshot everything you actually look at. <a href="/docs/">See the API docs</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Set in Georgia and Segoe UI. Rendered by RenderDock.</p>
+  <p>© 2026 RenderDock — hello@renderdock.dev</p>
+  <nav class="footer-links" aria-label="Legal">
+    <a href="/templates/">Templates</a>
+    <a href="/blog/">Blog</a>
+    <a href="/terms/">Terms</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/refund/">Refund</a>
+  </nav>
+</footer>
+
+</body>
+</html>
