@@ -33,7 +33,7 @@ Beta 已开放（免费档 200 渲染/月）。
 | 战线 | 状态 |
 | --- | --- |
 | Paddle 收款 | ✅ 激活 + 提现配置完成（2026-11-20）——资金链闭合 |
-| n8n 验证 | ⏳ 人工审核中（~4 周），视频已提交（D:\Cloud code\n8n-demo.mp4） |
+| n8n 验证 | ✅ 官方审核通过（2026-12-02）——14 天内进入 verified nodes 发布批次；此后 npm 新版本自动同步（自动复审） |
 | npm | ✅ @renderdock/mcp@0.1.1、n8n-nodes-renderdock@0.1.5（provenance） |
 | 目录 | ✅ 官方 MCP Registry（io.github.haitao-66/renderdock）、Glama、mcprush 自动上架；PulseMCP 暂停收件 |
 | 邮箱 | hello@renderdock.dev → 用户 Outlook（Cloudflare Email Routing） |
@@ -43,8 +43,9 @@ Beta 已开放（免费档 200 渲染/月）。
 1. 发 Beta 招募帖（marketing/beta-launch-drafts.md）——X 已发 ✅（2026-11-21 线程 + 每日博客推广队列 `D:\Cloud code\x-post-list.mjs`，每天发一条）；Reddit 已注册（@Mediocre-Art-5805，11-28 时 1/0 karma 养号中，需 20-50 评论分）；HN 已注册但 Show HN 两次被限（11-21、11-28），继续养号一周再试；V2EX 需邀请码；Indie Hackers 出口 403
 2. 推送积压提交（本地 git push，或从服务器推）
 3. ~~发票/证书模板包（方向 B 弹药）~~ ✅ 已建（2026-11-21）：templates/ 三件套 + /templates/ 画廊页，待推送上线
-4. 更多 SEO 文章（已 6 篇：11-21 新增 URL→PDF、MCP 文档输出、模板包上线三篇；选题可继续：证书生成、网页截图 PNG、n8n 工作流案例）
-5. 等 Paddle 结算流程实际跑通（第一个付费客户后验证）
+4. SEO 文章（已 7 篇，选题可继续：n8n verified 官宣文、证书生成）
+5. n8n verified 落地官宣（预计 12 月中旬）→ r/n8n 发帖（稿已备，加 verified 标签）+ 博客官宣文
+6. 等 Paddle 结算流程实际跑通（第一个付费客户后验证）
 
 ## 运维速查（踩过的坑都在这）
 
