@@ -25,6 +25,16 @@ const CERTIFICATE_TEMPLATE = readFileSync(
   "utf8"
 );
 
+/* OG image template for the free tool (server-side; clients only send data) */
+const OG_TEMPLATE_CANDIDATES = [
+  path.join(import.meta.dirname, "..", "templates", "og", "template.hbs"),
+  path.join(import.meta.dirname, "..", "..", "templates", "og", "template.hbs"),
+];
+const OG_TEMPLATE = readFileSync(
+  OG_TEMPLATE_CANDIDATES.find((p) => existsSync(p)),
+  "utf8"
+);
+
 const app = Fastify({
   logger: { level: "info" },
   bodyLimit: 5 * 1024 * 1024,
@@ -76,6 +86,7 @@ function toolOptions(req, reply) {
 app.options("/v1/tool-render", toolOptions);
 app.options("/v1/tool-invoice", toolOptions);
 app.options("/v1/tool-certificate", toolOptions);
+app.options("/v1/tool-og", toolOptions);
 
 app.post("/v1/tool-render", async (req, reply) => {
   toolCors(req, reply);
@@ -131,6 +142,28 @@ app.post("/v1/tool-certificate", async (req, reply) => {
     return reply.send(output);
   } catch (err) {
     req.log.error({ err }, "tool certificate failed");
+    return reply.code(500).send({ error: "render failed" });
+  }
+});
+
+app.post("/v1/tool-og", async (req, reply) => {
+  toolCors(req, reply);
+  if (!toolAllow(req, reply)) return;
+  const clamp = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+  const data = {
+    brand: clamp(req.body?.brand, 40) || "RenderDock",
+    title: clamp(req.body?.title, 140) || "Title",
+    subtitle: clamp(req.body?.subtitle, 180) || "",
+    footer: clamp(req.body?.footer, 80) || "",
+    dark: req.body?.style === "dark",
+  };
+  try {
+    const output = await render({ template: OG_TEMPLATE, data, width: 1200, height: 630 }, "png");
+    reply.type("image/png");
+    reply.header("Content-Disposition", 'attachment; filename="og-image.png"');
+    return reply.send(output);
+  } catch (err) {
+    req.log.error({ err }, "tool og failed");
     return reply.code(500).send({ error: "render failed" });
   }
 });

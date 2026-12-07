@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+{{#if dark}}body{--ink:#F7F5F0;--paper:#191713;--card:#23211C;--line:#5C574C;--soft:#B9B3A6;--accent:#8FA5E8}{{else}}body{--ink:#191713;--paper:#F7F5F0;--card:#FFFFFF;--line:#D9D4C7;--soft:#5C574C;--accent:#2E46A5}{{/if}}
+html, body { margin: 0; padding: 0; }
+body {
+  width: 1200px; height: 630px;
+  background: var(--paper); color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+}
+.card {
+  width: 1160px; height: 590px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 64px 76px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.brand {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 22px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--accent); margin: 0;
+}
+h1 {
+  font-size: 88px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.06;
+  margin: 0;
+  overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+}
+.sub {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 28px; color: var(--soft); margin: 16px 0 0;
+  overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.foot {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 22px; color: #8A857A;
+  border-top: 1px solid var(--line); padding-top: 22px; margin: 0;
+}
+</style>
+</head>
+<body>
+  <div class="card">
+    <p class="brand">{{brand}}</p>
+    <div>
+      <h1>{{title}}</h1>
+      {{#if subtitle}}<p class="sub">{{subtitle}}</p>{{/if}}
+    </div>
+    <p class="foot">{{footer}}</p>
+  </div>
+</body>
+</html>
