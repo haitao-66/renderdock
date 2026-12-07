@@ -64,6 +64,6 @@ curl http://localhost:8787/healthz
 - [ ] VPS 部署并健康检查通过
 - [ ] api.renderdock.dev 走 Cloudflare 代理 + HTTPS 可访问
 - [ ] 生产 key 生成并妥善保存
-- [ ] 网站等待列表（mailto 兜底已可用；KV 后端可选）
+- [x] 网站等待列表（2026-12-07 上线：前端直连 API 存 VPS SQLite，mailto 兜底保留；Direct Upload 不支持 Pages Functions）
 - [ ] 按 marketing/beta-launch-drafts.md 发招募帖
 - [ ] 给等待列表用户发 Beta 邀请（模板见 marketing/beta-invite-email.md）
