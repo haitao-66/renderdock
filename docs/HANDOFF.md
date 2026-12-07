@@ -14,7 +14,7 @@ Beta 已开放（免费档 200 渲染/月）。
 - 主仓库（monorepo）：`D:\Cloud code\renderdock` → github.com/haitao-66/renderdock（本地积压若干提交，待推）
   - `api/`：Fastify + Playwright 渲染 API（SQLite 密钥/计量、SSRF 防护）
   - `mcp/`：MCP server（@renderdock/mcp，npm 已发布 0.1.1）
-  - `landing/`：静态站（Cloudflare Pages），含 pricing/terms/privacy/refund/docs/blog
+  - `landing/`：静态站（Cloudflare Pages），含 pricing/terms/privacy/refund/docs/blog + `tools/markdown/` 免费转换工具（2026-12-07 上线）+ templates 画廊
   - `docs/`：architecture.md、deploy.md、accounts.md、本文件
   - `marketing/`：beta-launch-drafts.md、beta-invite-email.md、n8n-demo-script.md、directory-submissions.md
   - `templates/`：发票/证书/报告模板包（Handlebars + 示例数据 + build.mjs/render.mjs）；画廊页与预览产物在 `landing/templates/`
@@ -56,6 +56,7 @@ Beta 已开放（免费档 200 渲染/月）。
 - **pnpm 12**：构建白名单在 pnpm-workspace.yaml；CI 用 `--ignore-scripts` 安装
 - **模板重建**：改 templates/ 后运行 `& "D:\Cloud code\renderdock\tools\node\node.exe" templates\build.mjs` 重新生成预览（PNG/PDF + 画廊页）
 - **Pages Direct Upload 坑（2026-12-07）**：Direct Upload 模式**不支持 Pages Functions**（wrangler 上传不含 functions/ 目录，POST 到该路径返回 405）。后端逻辑一律放自己 API + CORS。waitlist 已改：前端直连 `https://api.renderdock.dev/v1/waitlist`（存 VPS SQLite，带 CORS 和 IP 限流），mailto 兜底保留。查看报名数：`POST /v1/waitlist` 返回 waitlist 计数
+- **免费工具架构**：`tools.renderdock.dev`（子域名用 Pages API 挂：`POST /accounts/{acct}/pages/projects/renderdock/domains`，自动建 DNS 记录）。工具页直连免密钥端点 `POST /v1/tool-render`（仅 markdown、每 IP 3 次/分钟、全局 1000 次/天、CORS 白名单）。示例预览图用 `tools/render-tool-preview.mjs` 重新生成
 - **公开仓库密钥（2026-11-21 踩坑）**：GitHub push protection 会拦截历史提交里的密钥（codex-handoff.md 曾含 OpenRouter key）。修复流程 = 当前文件脱敏指向 `.secrets/` → `git filter-branch --tree-filter` 重写全部未推送提交 → `git push --force-with-lease`；tree-filter 脚本路径**不能含空格**（"Cloud code" 会被拆，复制到无空格路径如 `D:\scrub-secrets.sh` 再跑）。密钥一律只放 `.secrets/`
 - **n8n 节点发布**：独立仓库推 tag（如 0.1.6）触发 Publish 工作流（provenance）；npm OIDC 信任发布者已指向 n8n-nodes-renderdock 仓库
 - **服务器部署**：scp 文件到 /opt/renderdock 或让用户 git push 后服务器 pull；docker compose up -d --build
