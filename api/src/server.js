@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import { render } from "./renderer.js";
 import { authorize, checkRateLimit, checkQuota } from "./auth.js";
-import { incrementUsage, currentMonth } from "./db.js";
+import { incrementUsage, currentMonth, addWaitlist, waitlistCount } from "./db.js";
 
 const app = Fastify({
   logger: { level: "info" },
@@ -11,6 +11,27 @@ const app = Fastify({
 const SAFE_FILENAME = /[^a-zA-Z0-9._-]/g;
 
 app.get("/healthz", async () => ({ ok: true, service: "renderdock-api" }));
+
+/* waitlist signup endpoint (open, rate-limited per IP in memory) */
+const waitlistHits = new Map();
+app.post("/v1/waitlist", async (req, reply) => {
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  const hits = waitlistHits.get(ip) || [];
+  const recent = hits.filter((t) => now - t < 60000);
+  if (recent.length >= 5) {
+    return reply.code(429).send({ error: "rate limit exceeded" });
+  }
+  recent.push(now);
+  waitlistHits.set(ip, recent);
+
+  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return reply.code(400).send({ error: "invalid email" });
+  }
+  const total = addWaitlist(email);
+  return { ok: true, waitlist: total };
+});
 
 app.get("/", async () => ({
   service: "RenderDock",

@@ -1,16 +1,11 @@
 // Cloudflare Pages Function: waitlist signup endpoint.
-// Requires a KV namespace bound as WAITLIST in the Pages project settings.
+// Forwards to the RenderDock API (https://api.renderdock.dev/v1/waitlist),
+// which stores signups in its SQLite database. Falls back to 503 so the
+// frontend can use the mailto fallback when the API is unreachable.
 export async function onRequestPost(context) {
-  const { request, env } = context;
+  const { request } = context;
 
-  if (!env.WAITLIST) {
-    return new Response(JSON.stringify({ ok: false, error: "storage not configured" }), {
-      status: 503,
-      headers: { "content-type": "application/json" },
-    });
-  }
-
-  let email;
+  let email = "";
   try {
     const body = await request.json();
     email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -24,13 +19,22 @@ export async function onRequestPost(context) {
     });
   }
 
-  await env.WAITLIST.put(
-    crypto.randomUUID(),
-    JSON.stringify({ email, ts: new Date().toISOString() })
-  );
-
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: { "content-type": "application/json" },
-  });
+  try {
+    const res = await fetch("https://api.renderdock.dev/v1/waitlist", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (!res.ok) throw new Error("upstream " + res.status);
+    const data = await res.json();
+    return new Response(JSON.stringify({ ok: true, waitlist: data.waitlist }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: "storage unreachable" }), {
+      status: 503,
+      headers: { "content-type": "application/json" },
+    });
+  }
 }

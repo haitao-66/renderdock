@@ -23,6 +23,11 @@ CREATE TABLE IF NOT EXISTS usage (
   renders INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (key_id, month)
 );
+CREATE TABLE IF NOT EXISTS waitlist (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 `);
 
 export function hashKey(key) {
@@ -55,4 +60,15 @@ export function incrementUsage(keyId, month) {
     `INSERT INTO usage (key_id, month, renders) VALUES (?, ?, 1)
      ON CONFLICT(key_id, month) DO UPDATE SET renders = renders + 1`
   ).run(keyId, month);
+}
+
+export function addWaitlist(email) {
+  db.prepare(
+    "INSERT OR IGNORE INTO waitlist (email) VALUES (?)"
+  ).run(email);
+  return db.prepare("SELECT COUNT(*) AS n FROM waitlist").get().n;
+}
+
+export function waitlistCount() {
+  return db.prepare("SELECT COUNT(*) AS n FROM waitlist").get().n;
 }
