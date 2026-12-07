@@ -5,6 +5,8 @@ WORKDIR /app
 COPY api/package*.json ./
 RUN npm install && npx playwright install --with-deps chromium
 
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-cjk && rm -rf /var/lib/apt/lists/*
+
 COPY api/src ./src
 COPY api/themes ./themes
 COPY api/scripts ./scripts

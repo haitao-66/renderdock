@@ -6,7 +6,7 @@
   margin: 22mm 18mm 20mm 18mm;
   @bottom-center {
     content: counter(page) " / " counter(pages);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif;
     font-size: 8.5pt;
     color: #8a857a;
   }
@@ -29,7 +29,7 @@ html, body {
 }
 
 .markdown-body {
-  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", "Microsoft YaHei", serif;
+  font-family: Georgia, "Times New Roman", "Noto Serif CJK SC", "Songti SC", "SimSun", "Microsoft YaHei", serif;
   font-size: 10.5pt;
   line-height: 1.65;
   color: #1c1a16;
@@ -127,7 +127,7 @@ html, body {
 }
 
 .markdown-body th {
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif;
   font-size: 8.5pt;
   font-weight: 600;
   text-align: left;

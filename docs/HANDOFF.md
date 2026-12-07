@@ -60,6 +60,8 @@ Beta 已开放（免费档 200 渲染/月）。
 - **公开仓库密钥（2026-11-21 踩坑）**：GitHub push protection 会拦截历史提交里的密钥（codex-handoff.md 曾含 OpenRouter key）。修复流程 = 当前文件脱敏指向 `.secrets/` → `git filter-branch --tree-filter` 重写全部未推送提交 → `git push --force-with-lease`；tree-filter 脚本路径**不能含空格**（"Cloud code" 会被拆，复制到无空格路径如 `D:\scrub-secrets.sh` 再跑）。密钥一律只放 `.secrets/`
 - **n8n 节点发布**：独立仓库推 tag（如 0.1.6）触发 Publish 工作流（provenance）；npm OIDC 信任发布者已指向 n8n-nodes-renderdock 仓库
 - **n8n（服务器版，2026-12-07 上线）**：VPS 上 `infra/n8n/docker-compose.yml`，只绑 127.0.0.1:5678，**访问方式：本地 `ssh -L 5678:127.0.0.1:5678 root@47.236.31.106` 后开 http://localhost:5678**（加密密钥在服务器 `/opt/renderdock/infra/n8n/.env`，未入库）。社区节点已启用，首次使用需在 UI 建 owner 账号再装 `n8n-nodes-renderdock`。本地 n8n（tools/node 里的）已停用可留作备用
+- **中文字体（2026-12-07 修复）**：API 容器已装 `fonts-noto-cjk`，全部模板字体栈加了 "Noto Serif/Sans CJK SC"——中文渲染不再缺字。新字体改动需重建容器才生效
+- **网站评价结论（豆包评测 2026-12-07）**：定位/文案/MCP+n8n 集成获好评；已采纳：首页透出 4 个免费工具、hero 场景条、"Try the free tools" 入口、可靠性区块（真实基准 251ms/0.8s）、中文字体。未采纳（暂缓）：微信 OG 缓存优化、SLA 承诺、用户证言（需要真实用户后再说）；注意其部分批评与事实不符（templates 页有预览图）
 - **服务器部署**：scp 文件到 /opt/renderdock 或让用户 git push 后服务器 pull；docker compose up -d --build
 - **权限边界（重要）**：对外发布类动作（git push、npm publish、目录提交）由**用户点击运行**；代理/隧道搭建不参与（用户已自行搞定，节点地址用 47.236.31.106）
 - **用户偏好**：几乎不亲自操作，能代劳的代劳；发布类给 Run 按钮命令；截图用 OCR 读（Windows 自带 OCR，PowerShell WinRT 脚本）
