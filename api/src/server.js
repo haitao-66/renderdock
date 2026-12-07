@@ -12,6 +12,58 @@ const SAFE_FILENAME = /[^a-zA-Z0-9._-]/g;
 
 app.get("/healthz", async () => ({ ok: true, service: "renderdock-api" }));
 
+/* free tool endpoint: markdown -> pdf/png, no auth, strict limits (markdown only, no URL mode) */
+const TOOL_ORIGINS = ["https://renderdock.dev", "https://tools.renderdock.dev", "http://localhost:4321"];
+const toolHits = new Map();
+let toolDay = new Date().toISOString().slice(0, 10);
+let toolDayCount = 0;
+app.options("/v1/tool-render", async (req, reply) => {
+  reply.code(204);
+  const origin = req.headers.origin || "";
+  if (TOOL_ORIGINS.includes(origin)) reply.header("Access-Control-Allow-Origin", origin);
+  reply.header("Access-Control-Allow-Methods", "POST, OPTIONS");
+  reply.header("Access-Control-Allow-Headers", "Content-Type");
+  reply.header("Access-Control-Max-Age", "86400");
+  return reply.send();
+});
+app.post("/v1/tool-render", async (req, reply) => {
+  const origin = req.headers.origin || "";
+  if (TOOL_ORIGINS.includes(origin)) reply.header("Access-Control-Allow-Origin", origin);
+
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  const hits = (toolHits.get(ip) || []).filter((t) => now - t < 60000);
+  if (hits.length >= 3) {
+    return reply.code(429).send({ error: "rate limit exceeded, try again in a minute" });
+  }
+  hits.push(now);
+  toolHits.set(ip, hits);
+
+  const day = new Date().toISOString().slice(0, 10);
+  if (day !== toolDay) { toolDay = day; toolDayCount = 0; }
+  if (toolDayCount >= 1000) {
+    return reply.code(429).send({ error: "daily tool limit reached, come back tomorrow" });
+  }
+  toolDayCount += 1;
+
+  const markdown = typeof req.body?.markdown === "string" ? req.body.markdown : "";
+  if (!markdown || markdown.length > 200000) {
+    return reply.code(400).send({ error: "markdown must be a non-empty string under 200KB" });
+  }
+  const format = req.body?.format === "png" ? "png" : "pdf";
+  const title = typeof req.body?.title === "string" ? req.body.title.slice(0, 200) : "";
+
+  try {
+    const output = await render({ markdown, title }, format);
+    reply.type(format === "pdf" ? "application/pdf" : "image/png");
+    reply.header("Content-Disposition", `attachment; filename="document.${format}"`);
+    return reply.send(output);
+  } catch (err) {
+    req.log.error({ err }, "tool render failed");
+    return reply.code(500).send({ error: "render failed" });
+  }
+});
+
 /* waitlist signup endpoint (open, CORS for renderdock.dev, rate-limited per IP in memory) */
 const WAITLIST_CORS = {
   "Access-Control-Allow-Origin": "https://renderdock.dev",
