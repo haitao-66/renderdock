@@ -2,12 +2,13 @@ FROM node:24-slim
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY api/package*.json ./
 RUN npm install && npx playwright install --with-deps chromium
 
-COPY src ./src
-COPY themes ./themes
-COPY scripts ./scripts
+COPY api/src ./src
+COPY api/themes ./themes
+COPY api/scripts ./scripts
+COPY templates ./templates
 
 ENV NODE_ENV=production
 ENV PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright

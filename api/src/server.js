@@ -2,6 +2,18 @@ import Fastify from "fastify";
 import { render } from "./renderer.js";
 import { authorize, checkRateLimit, checkQuota } from "./auth.js";
 import { incrementUsage, currentMonth, addWaitlist, waitlistCount } from "./db.js";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+/* invoice template for the free tool (server-side; clients only send data) */
+const INVOICE_TEMPLATE_CANDIDATES = [
+  path.join(import.meta.dirname, "..", "templates", "invoice", "template.hbs"),
+  path.join(import.meta.dirname, "..", "..", "templates", "invoice", "template.hbs"),
+];
+const INVOICE_TEMPLATE = readFileSync(
+  INVOICE_TEMPLATE_CANDIDATES.find((p) => existsSync(p)),
+  "utf8"
+);
 
 const app = Fastify({
   logger: { level: "info" },
@@ -12,47 +24,57 @@ const SAFE_FILENAME = /[^a-zA-Z0-9._-]/g;
 
 app.get("/healthz", async () => ({ ok: true, service: "renderdock-api" }));
 
-/* free tool endpoint: markdown -> pdf/png, no auth, strict limits (markdown only, no URL mode) */
+/* free tool endpoints: no auth, strict limits, no URL mode, markdown + invoice only */
 const TOOL_ORIGINS = ["https://renderdock.dev", "https://tools.renderdock.dev", "http://localhost:4321"];
 const toolHits = new Map();
 let toolDay = new Date().toISOString().slice(0, 10);
 let toolDayCount = 0;
-app.options("/v1/tool-render", async (req, reply) => {
-  reply.code(204);
-  const origin = req.headers.origin || "";
-  if (TOOL_ORIGINS.includes(origin)) reply.header("Access-Control-Allow-Origin", origin);
-  reply.header("Access-Control-Allow-Methods", "POST, OPTIONS");
-  reply.header("Access-Control-Allow-Headers", "Content-Type");
-  reply.header("Access-Control-Max-Age", "86400");
-  return reply.send();
-});
-app.post("/v1/tool-render", async (req, reply) => {
-  const origin = req.headers.origin || "";
-  if (TOOL_ORIGINS.includes(origin)) reply.header("Access-Control-Allow-Origin", origin);
 
+function toolCors(req, reply) {
+  const origin = req.headers.origin || "";
+  if (TOOL_ORIGINS.includes(origin)) reply.header("Access-Control-Allow-Origin", origin);
+}
+
+function toolAllow(req, reply) {
   const ip = req.ip || "unknown";
   const now = Date.now();
   const hits = (toolHits.get(ip) || []).filter((t) => now - t < 60000);
   if (hits.length >= 3) {
-    return reply.code(429).send({ error: "rate limit exceeded, try again in a minute" });
+    reply.code(429).send({ error: "rate limit exceeded, try again in a minute" });
+    return false;
   }
   hits.push(now);
   toolHits.set(ip, hits);
-
   const day = new Date().toISOString().slice(0, 10);
   if (day !== toolDay) { toolDay = day; toolDayCount = 0; }
   if (toolDayCount >= 1000) {
-    return reply.code(429).send({ error: "daily tool limit reached, come back tomorrow" });
+    reply.code(429).send({ error: "daily tool limit reached, come back tomorrow" });
+    return false;
   }
   toolDayCount += 1;
+  return true;
+}
 
+function toolOptions(req, reply) {
+  reply.code(204);
+  toolCors(req, reply);
+  reply.header("Access-Control-Allow-Methods", "POST, OPTIONS");
+  reply.header("Access-Control-Allow-Headers", "Content-Type");
+  reply.header("Access-Control-Max-Age", "86400");
+  return reply.send();
+}
+app.options("/v1/tool-render", toolOptions);
+app.options("/v1/tool-invoice", toolOptions);
+
+app.post("/v1/tool-render", async (req, reply) => {
+  toolCors(req, reply);
+  if (!toolAllow(req, reply)) return;
   const markdown = typeof req.body?.markdown === "string" ? req.body.markdown : "";
   if (!markdown || markdown.length > 200000) {
     return reply.code(400).send({ error: "markdown must be a non-empty string under 200KB" });
   }
   const format = req.body?.format === "png" ? "png" : "pdf";
   const title = typeof req.body?.title === "string" ? req.body.title.slice(0, 200) : "";
-
   try {
     const output = await render({ markdown, title }, format);
     reply.type(format === "pdf" ? "application/pdf" : "image/png");
@@ -60,6 +82,25 @@ app.post("/v1/tool-render", async (req, reply) => {
     return reply.send(output);
   } catch (err) {
     req.log.error({ err }, "tool render failed");
+    return reply.code(500).send({ error: "render failed" });
+  }
+});
+
+app.post("/v1/tool-invoice", async (req, reply) => {
+  toolCors(req, reply);
+  if (!toolAllow(req, reply)) return;
+  const invoice = req.body?.invoice;
+  if (typeof invoice !== "object" || invoice === null || Array.isArray(invoice)) {
+    return reply.code(400).send({ error: "invoice must be an object" });
+  }
+  const format = req.body?.format === "png" ? "png" : "pdf";
+  try {
+    const output = await render({ template: INVOICE_TEMPLATE, data: invoice }, format);
+    reply.type(format === "pdf" ? "application/pdf" : "image/png");
+    reply.header("Content-Disposition", `attachment; filename="invoice.${format}"`);
+    return reply.send(output);
+  } catch (err) {
+    req.log.error({ err }, "tool invoice failed");
     return reply.code(500).send({ error: "render failed" });
   }
 });
