@@ -9,3 +9,5 @@ mcp/test/output/
 .secrets/
 *.log
 .wrangler/
+
+infra/n8n/.env

@@ -1,0 +1,23 @@
+# n8n on the RenderDock VPS — bound to loopback only, reachable via SSH tunnel:
+#   ssh -L 5678:127.0.0.1:5678 root@47.236.31.106
+# Requires a server-only .env next to this file:
+#   N8N_ENCRYPTION_KEY=<64 hex chars>
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - N8N_HOST=127.0.0.1
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_COMMUNITY_PACKAGES_ENABLED=true
+      - GENERIC_TIMEZONE=Asia/Shanghai
+      - TZ=Asia/Shanghai
+    volumes:
+      - n8n-data:/home/node/.n8n
+    restart: unless-stopped
+
+volumes:
+  n8n-data:
