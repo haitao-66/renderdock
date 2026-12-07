@@ -15,6 +15,16 @@ const INVOICE_TEMPLATE = readFileSync(
   "utf8"
 );
 
+/* certificate template for the free tool (server-side; clients only send data) */
+const CERT_TEMPLATE_CANDIDATES = [
+  path.join(import.meta.dirname, "..", "templates", "certificate", "template.hbs"),
+  path.join(import.meta.dirname, "..", "..", "templates", "certificate", "template.hbs"),
+];
+const CERTIFICATE_TEMPLATE = readFileSync(
+  CERT_TEMPLATE_CANDIDATES.find((p) => existsSync(p)),
+  "utf8"
+);
+
 const app = Fastify({
   logger: { level: "info" },
   bodyLimit: 5 * 1024 * 1024,
@@ -65,6 +75,7 @@ function toolOptions(req, reply) {
 }
 app.options("/v1/tool-render", toolOptions);
 app.options("/v1/tool-invoice", toolOptions);
+app.options("/v1/tool-certificate", toolOptions);
 
 app.post("/v1/tool-render", async (req, reply) => {
   toolCors(req, reply);
@@ -101,6 +112,25 @@ app.post("/v1/tool-invoice", async (req, reply) => {
     return reply.send(output);
   } catch (err) {
     req.log.error({ err }, "tool invoice failed");
+    return reply.code(500).send({ error: "render failed" });
+  }
+});
+
+app.post("/v1/tool-certificate", async (req, reply) => {
+  toolCors(req, reply);
+  if (!toolAllow(req, reply)) return;
+  const cert = req.body?.certificate;
+  if (typeof cert !== "object" || cert === null || Array.isArray(cert)) {
+    return reply.code(400).send({ error: "certificate must be an object" });
+  }
+  const format = req.body?.format === "png" ? "png" : "pdf";
+  try {
+    const output = await render({ template: CERTIFICATE_TEMPLATE, data: cert }, format);
+    reply.type(format === "pdf" ? "application/pdf" : "image/png");
+    reply.header("Content-Disposition", `attachment; filename="certificate.${format}"`);
+    return reply.send(output);
+  } catch (err) {
+    req.log.error({ err }, "tool certificate failed");
     return reply.code(500).send({ error: "render failed" });
   }
 });
