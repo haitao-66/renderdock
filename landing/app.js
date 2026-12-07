@@ -37,7 +37,7 @@
       form.email.focus();
       return;
     }
-    fetch("/waitlist", {
+    fetch("https://api.renderdock.dev/v1/waitlist", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email })

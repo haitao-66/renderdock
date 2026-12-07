@@ -12,9 +12,21 @@ const SAFE_FILENAME = /[^a-zA-Z0-9._-]/g;
 
 app.get("/healthz", async () => ({ ok: true, service: "renderdock-api" }));
 
-/* waitlist signup endpoint (open, rate-limited per IP in memory) */
+/* waitlist signup endpoint (open, CORS for renderdock.dev, rate-limited per IP in memory) */
+const WAITLIST_CORS = {
+  "Access-Control-Allow-Origin": "https://renderdock.dev",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "86400",
+};
+app.options("/v1/waitlist", async (_req, reply) => {
+  reply.code(204);
+  for (const [k, v] of Object.entries(WAITLIST_CORS)) reply.header(k, v);
+  return reply.send();
+});
 const waitlistHits = new Map();
 app.post("/v1/waitlist", async (req, reply) => {
+  for (const [k, v] of Object.entries(WAITLIST_CORS)) reply.header(k, v);
   const ip = req.ip || "unknown";
   const now = Date.now();
   const hits = waitlistHits.get(ip) || [];
