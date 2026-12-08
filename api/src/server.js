@@ -180,6 +180,9 @@ app.options("/v1/waitlist", async (_req, reply) => {
   for (const [k, v] of Object.entries(WAITLIST_CORS)) reply.header(k, v);
   return reply.send();
 });
+app.get("/v1/waitlist/count", async (_req, reply) => {
+  return { waitlist: waitlistCount() };
+});
 const waitlistHits = new Map();
 app.post("/v1/waitlist", async (req, reply) => {
   for (const [k, v] of Object.entries(WAITLIST_CORS)) reply.header(k, v);
