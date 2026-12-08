@@ -48,7 +48,7 @@ github.com/haitao-66/renderdock → 页面右侧齿轮图标（About 区域）�
 
 | 目录 | 状态 | 备注 |
 | --- | --- | --- |
-| SaaSCity（saascity.io） | 待提交（2026-12-09 邮件邀约） | 宣称 DR72 backlink；免费收录即可，**勿买付费置顶** |
+| SaaSCity（saascity.io） | ❌ 免费池满，已放弃（2026-12-09） | 对方推付费置顶，**勿付费**；免费位开放时可重试 |
 
 ## 状态跟踪
 
