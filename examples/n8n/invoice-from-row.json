@@ -1,0 +1,59 @@
+{
+  "name": "Row to invoice PDF (RenderDock)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-1",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-260, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "customer", "value": "Lumen Analytics Ltd", "type": "string" },
+            { "id": "a2", "name": "description", "value": "Design review + API integration", "type": "string" },
+            { "id": "a3", "name": "amount", "value": "$920.00", "type": "string" },
+            { "id": "a4", "name": "dueDate", "value": "2026-12-21", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-1",
+      "name": "Set (your spreadsheet row)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "resource": "template",
+        "operation": "render",
+        "template": "<h1>Invoice {{customer}}</h1>\n<p>{{description}}</p>\n<table border=\"1\">\n<tr><th>Item</th><th>Amount</th></tr>\n<tr><td>{{description}}</td><td>{{amount}}</td></tr>\n</table>\n<p><strong>Total: {{amount}}</strong></p>\n<p>Due by {{dueDate}}</p>",
+        "additionalFields": {
+          "data": "={{ $json }}"
+        },
+        "format": "pdf",
+        "paper": "A4",
+        "filename": "invoice"
+      },
+      "id": "renderdock-1",
+      "name": "RenderDock",
+      "type": "n8n-nodes-renderdock.renderdock",
+      "typeVersion": 1,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [[{ "node": "Set (your spreadsheet row)", "type": "main", "index": 0 }]]
+    },
+    "Set (your spreadsheet row)": {
+      "main": [[{ "node": "RenderDock", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -29,9 +29,23 @@ Try it: renderdock.dev — happy to answer questions.
 
 ## 2. Reddit r/n8n
 
-> ✅ 已上线 n8n Cloud（2026-12-08）——**现在就可以发此帖**。标题用 verified 版本，正文可加一句 "now live on n8n Cloud"。
+> ✅ 已上线 n8n Cloud（2026-12-08）。**注意：首版纯官宣帖被版主移除**——r/n8n 规则 3 禁止自荐/推广，必须发"工作流分享"形态：Workflow - Github Included 标签 + 公开代码。合规版工作流已备好（`examples/n8n/invoice-from-row.json`，已公开在 GitHub）。
 
-**Title:** Render any data to a designed PDF inside n8n — verified node, live on n8n Cloud, free tier
+**Title:** Turn any spreadsheet row into an invoice PDF — RenderDock workflow, verified node, code included
+
+**Body:**
+
+```
+I built an n8n node that renders documents (Markdown, HTML, URLs, Handlebars templates + JSON) into PDF/PNG — it just got verified by the n8n team and is live on n8n Cloud.
+
+To show what it does, here's a complete workflow: "row to invoice PDF". A Set node holds your spreadsheet row, the RenderDock node merges it into an invoice template, and out comes an A4 PDF as binary data — drop it straight into Email or Drive nodes.
+
+Workflow JSON (imports directly): https://github.com/haitao-66/renderdock/blob/main/examples/n8n/invoice-from-row.json
+
+Setup: on n8n Cloud the node is already available — search "RenderDock" on the canvas. Self-hosted: npm install n8n-nodes-renderdock. Add a RenderDock API credential (free tier: 200 renders/month), import the workflow, hit Execute.
+
+I'm looking for workflow builders to break it — if the node or the workflow trips you up, tell me and I'll fix it.
+```
 
 **Body:**
 
