@@ -104,6 +104,7 @@ Ask me anything — especially roast the pricing.
 
 > 2026-11-21 实测：Reddit / Indie Hackers 被当前出口 IP 拦截（403），HN 可访问。**同日再测：新账号发 Show HN 被临时限制**（HN 官方提示"massive influx"，要求先熟悉社区、积累历史后再发）。策略：账号正常用 1-2 周（浏览、投票、认真评论）后再试。
 > **2026-11-28 重试：仍然限制**（养号一周不够）。继续养：每天在 HN 上认真评论几条、投票，一周后再试。同时用 X 发博客推广推文保持曝光（见第 7 节）。
+> **2026-12-08：第三次尝试窗口**（养号 2.5 周，且有 verified 节点新弹药）。r/n8n 合规版帖子被 Reddit 垃圾过滤器拦（版主 modmail 也发不了，新号限制），r/n8n 顺延 1-2 周。
 
 **Title:** Show HN: RenderDock — one API that turns Markdown into polished PDFs
 
