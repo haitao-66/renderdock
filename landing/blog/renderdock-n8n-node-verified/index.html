@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenderDock's n8n node is now verified — and live on n8n Cloud — RenderDock</title>
+<meta name="description" content="n8n-nodes-renderdock passed official review and is now live on n8n Cloud: search for it on the canvas, drag it in, and render documents from any workflow.">
+<link rel="canonical" href="https://renderdock.dev/blog/renderdock-n8n-node-verified/">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="/">RenderDock</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#demo">Demo</a>
+    <a href="/tools/">Tools</a>
+    <a href="/templates/">Templates</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/docs/">Docs</a>
+    <a class="button button-small" href="/#waitlist">Get early access</a>
+  </nav>
+</header>
+
+<main>
+  <section class="legal">
+    <h1>RenderDock's n8n node is now verified — and live on n8n Cloud</h1>
+    <p class="last-updated">December 8, 2026</p>
+
+    <p>Good news from the n8n team: <code>n8n-nodes-renderdock</code> has passed official review and is now <strong>live on n8n Cloud</strong>. Open the canvas, search "RenderDock", drag it in — no npm install, no Settings menu detour.</p>
+
+    <h2>What being verified means</h2>
+
+    <ul>
+      <li><strong>One click on the canvas</strong> — the node ships inside n8n Cloud itself, alongside the built-in nodes.</li>
+      <li><strong>Automatic updates</strong> — new npm versions are picked up by the n8n team, reviewed, and included in the next release cycle. You never chase versions manually.</li>
+      <li><strong>A quality bar</strong> — verification means the node follows n8n's resource/operation pattern, lints cleanly, and behaves like a first-class citizen of the platform.</li>
+    </ul>
+
+    <h2>What the node does</h2>
+
+    <p>The RenderDock node turns any workflow into a document pipeline: Markdown, HTML, a URL, or a Handlebars template plus JSON goes in; a designed PDF or PNG comes out as binary data, ready to drop into Email, Google Drive, or any other node.</p>
+
+    <pre><code>Spreadsheet row -> RenderDock node (invoice template + data)
+                -> Email node (PDF attached)</code></pre>
+
+    <p>Classic loops — invoice on a schedule, a weekly report from a database query, a screenshot of a dashboard every morning — all run without writing a line of glue code.</p>
+
+    <h2>Try it</h2>
+
+    <p>If you're on n8n Cloud, search for RenderDock on the canvas. Self-hosters can still install it from npm:</p>
+
+    <pre><code>npm install n8n-nodes-renderdock</code></pre>
+
+    <p>Either way you'll need an API key — the beta is open with 200 renders a month free. <a href="/#waitlist">Get one here</a>, then grab a ready-made <a href="/templates/">invoice or certificate template</a> and see what your workflows can produce.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Set in Georgia and Segoe UI. Rendered by RenderDock.</p>
+  <p>© 2026 RenderDock — hello@renderdock.dev</p>
+  <nav class="footer-links" aria-label="Legal">
+    <a href="/tools/">Tools</a>
+    <a href="/templates/">Templates</a>
+    <a href="/blog/">Blog</a>
+    <a href="/terms/">Terms</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/refund/">Refund</a>
+  </nav>
+</footer>
+
+</body>
+</html>

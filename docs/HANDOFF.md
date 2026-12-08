@@ -33,7 +33,7 @@ Beta 已开放（免费档 200 渲染/月）。
 | 战线 | 状态 |
 | --- | --- |
 | Paddle 收款 | ✅ 激活 + 提现配置完成（2026-11-20）——资金链闭合 |
-| n8n 验证 | ✅ 官方审核通过（2026-12-02）——14 天内进入 verified nodes 发布批次；此后 npm 新版本自动同步（自动复审） |
+| n8n 验证 | ✅ 官方审核通过（12-02）并**已上线 n8n Cloud（12-08）**——画布直接搜索拖入即用；此后 npm 新版本自动同步（自动复审） |
 | npm | ✅ @renderdock/mcp@0.1.1、n8n-nodes-renderdock@0.1.5（provenance） |
 | 目录 | ✅ 官方 MCP Registry（io.github.haitao-66/renderdock）、Glama、mcprush 自动上架；PulseMCP 暂停收件 |
 | 邮箱 | hello@renderdock.dev → 用户 Outlook（Cloudflare Email Routing） |

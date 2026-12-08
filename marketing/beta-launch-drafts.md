@@ -29,9 +29,9 @@ Try it: renderdock.dev — happy to answer questions.
 
 ## 2. Reddit r/n8n
 
-> 2026-12-02：节点已通过 n8n 官方审核，14 天内进入 verified nodes 发布批次。发帖时机建议等 verified 落地后再发，标题可加 verified 标签、公信力大增。
+> ✅ 已上线 n8n Cloud（2026-12-08）——**现在就可以发此帖**。标题用 verified 版本，正文可加一句 "now live on n8n Cloud"。
 
-**Title:** Render any data to a designed PDF inside n8n — verified node, free tier, looking for feedback
+**Title:** Render any data to a designed PDF inside n8n — verified node, live on n8n Cloud, free tier
 
 **Body:**
 
