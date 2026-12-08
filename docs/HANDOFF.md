@@ -40,7 +40,7 @@ Beta 已开放（免费档 200 渲染/月）。
 
 ## 待办清单
 
-1. 发 Beta 招募帖（marketing/beta-launch-drafts.md）——X 已发 ✅（2026-11-21 线程 + 每日博客推广队列 `D:\Cloud code\x-post-list.mjs`，每天发一条）；Reddit 已注册（@Mediocre-Art-5805，11-28 时 1/0 karma 养号中，需 20-50 评论分）；HN 已注册但 Show HN 两次被限（11-21、11-28），继续养号一周再试；V2EX 需邀请码；Indie Hackers 出口 403
+1. 发 Beta 招募帖（marketing/beta-launch-drafts.md）——X 已发 ✅（2026-11-21 线程 + 每日博客推广队列 `D:\Cloud code\x-post-list.mjs`）；**HN Show HN 已发 ✅（2026-12-08，第三次尝试成功）**：https://news.ycombinator.com/item?id=50809912（账号 Hudson0209，评论区需盯）；Reddit 已注册（@Mediocre-Art-5805，r/n8n 合规帖被站方垃圾过滤器拦、modmail 受限，1-2 周后再试）；V2EX 需邀请码；Indie Hackers 出口 403
 2. 推送积压提交（本地 git push，或从服务器推）
 3. ~~发票/证书模板包（方向 B 弹药）~~ ✅ 已建（2026-11-21）：templates/ 三件套 + /templates/ 画廊页，待推送上线
 4. SEO 文章（已 7 篇，选题可继续：n8n verified 官宣文、证书生成）

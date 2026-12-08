@@ -106,6 +106,8 @@ Ask me anything — especially roast the pricing.
 > **2026-11-28 重试：仍然限制**（养号一周不够）。继续养：每天在 HN 上认真评论几条、投票，一周后再试。同时用 X 发博客推广推文保持曝光（见第 7 节）。
 > **2026-12-08：第三次尝试窗口**（养号 2.5 周，且有 verified 节点新弹药）。r/n8n 合规版帖子被 Reddit 垃圾过滤器拦（版主 modmail 也发不了，新号限制），r/n8n 顺延 1-2 周。
 
+> ✅ **已发布（2026-12-08，账号 Hudson0209）：https://news.ycombinator.com/item?id=50809912**（首评已发）。重点：前 1-2 小时盯评论、及时回复；不要刷票。
+
 **Title:** Show HN: RenderDock — one API that turns Markdown into polished PDFs
 
 **Post:** 链接帖，URL 填 https://renderdock.dev，标题如上。
