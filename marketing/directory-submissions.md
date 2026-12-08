@@ -34,6 +34,22 @@ github.com/haitao-66/renderdock → 页面右侧齿轮图标（About 区域）�
 
 用 mcp-publisher CLI（需要时我来准备命令，你在终端运行）
 
+## 6. SaaS 目录（Show HN 后收到的站外邀约）
+
+统一使用的上架文案：
+
+- **Name**: RenderDock
+- **URL**: https://renderdock.dev
+- **Tagline**: Drafts in. Documents out.
+- **Description**: RenderDock is a rendering API that turns Markdown, HTML, URLs, or Handlebars templates + JSON into production-quality PDFs and PNGs — built for AI agents and automations, with an MCP server, a verified n8n node, and free no-signup browser tools.
+- **Category**: Developer Tools / API
+- **Pricing**: Free tier 200 renders/month; paid from $19/month
+- **Logo**: https://renderdock.dev/og.png
+
+| 目录 | 状态 | 备注 |
+| --- | --- | --- |
+| SaaSCity（saascity.io） | 待提交（2026-12-09 邮件邀约） | 宣称 DR72 backlink；免费收录即可，**勿买付费置顶** |
+
 ## 状态跟踪
 
 - [ ] GitHub 主题标签
