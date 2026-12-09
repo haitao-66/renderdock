@@ -12,4 +12,4 @@ I'm a real indie developer in China. Reddit isn't reachable from mainland China,
 
 ## 申诉日志
 
-- 2026-12-10：确认 shadowban，首次申诉（待提交/已提交）
+- 2026-12-10：确认 shadowban；首次申诉已提交（233 字版文案）。下次申诉 12-12 起，每 2-3 天一次、每周最多 3 次，同文案坚持；解封无通知，可用 r/ShadowBan 发测试帖自查
