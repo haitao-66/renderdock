@@ -16,15 +16,15 @@
 | waitlist 修复（SQLite + CORS） | 完成 |
 | n8n 搬服务器（SSH 隧道访问） | 完成 |
 | 首页改版（豆包评价采纳） | 完成 |
-| Reddit 养号（r/n8n、r/SideProject） | 进行中 |
-| r/n8n 官宣帖 | 搁置（12-08 曾短暂公开后被过滤器移除；AutoMod 已确认 Rule 6 合规，问题在账号信任度；1-2 周后重发） |
+| Reddit 养号（r/n8n、r/SideProject） | 搁置（12-10 确认账号被全站 shadowban；申诉中，解封前暂停一切 Reddit 活动） |
+| r/n8n 官宣帖 | 搁置（AutoMod 已确认 Rule 6 合规；重发前提=账号先解封） |
 | V2EX 发帖 | 搁置（需邀请码） |
 | HN 账号评论信任度 | 完成（12-10 新节点测试：评论仍被过滤，karma=-1，账号级过滤、与 IP 无关；发帖不受影响） |
 | Paddle 结算验证 | 搁置（等第一个付费客户） |
 
 ## 关键决策
 
-- **渠道现实**：X 完全可用（主战场）；Reddit 账号可用但发帖受新号限制；HN 账号可发帖但**评论被大面积过滤**（仅 1/10 可见，12-10 新节点复测仍 dead → 账号级过滤、与 IP 无关）；V2EX 需邀请码；Indie Hackers 出口 IP 403。
+- **渠道现实**：X 完全可用（主战场）；Reddit 账号 12-10 确认被全站 shadowban（诱因：VPN 出口 IP），申诉流程中；HN 账号可发帖但**评论被大面积过滤**（仅 1/10 可见，12-10 新节点复测仍 dead → 账号级过滤、与 IP 无关）；V2EX 需邀请码；Indie Hackers 出口 IP 403。
 - **免费工具路线**（方向 B 探针）：4 个工具共用一个渲染核心、一套限流、一条部署管线。哪个工具流量先起来，方向 B 就往哪切。
 - **Pages Direct Upload 不支持 Functions**：后端逻辑一律走自己 API + CORS，前端直连。
 - **目录邀约**：Show HN 后陆续来邮件，攒批处理；只做免费收录，付费置顶一律不买。
@@ -39,7 +39,7 @@
 ## 遗留问题 / 下一步
 
 1. **HN 评论过滤（12-10 已定论）**：新节点发无链接评论仍被过滤（dead），账号 karma=-1，同帖高 karma 老账号评论存活 → 账号级过滤，与 IP 无关。处理：评论冷处理几周（不碰评论区），发帖不受影响（Show HN 存活）；几周后发一条普通评论复测。
-2. **r/n8n 官宣帖**：12-10 用归档服务复验——帖子 12-08 曾短暂公开（第三方归档有记录），后被 Reddit 过滤器移除；AutoMod 评论确认 Rule 6 合规（"Yours does -- thanks for sharing it properly"）→ 内容没问题，纯账号信任度，等账号再养 1-2 周重发；modmail 暂不可用（新号限制）。另：养号太慢（11-28 至今公开记录仅 2 条评论），建议每天 1-2 条自然评论加快信任积累。
+2. **r/n8n 官宣帖**：12-10 复验确认内容合规（AutoMod 确认 Rule 6），但同日 r/ShadowBan 测试确认账号已被全站 shadowban——此前"评论仅 2 条可见"实为 shadowban 所致，不是逐条过滤。重发前提=解封。申诉：reddit.com/appeal，2-3 次/周（文案 `marketing/reddit-appeal.md`）；解封前暂停一切 Reddit 活动，切勿删号/换号（ban evasion 会株连所有身份标识）。
 3. **waitlist 跟进**：当前 2 条真实报名；攒到 5-10 人时发 Beta 邀请邮件（文案 `marketing/beta-invite-email.md`）。
 4. **X 队列已收官**（8/8）；下一条内容建议：等有新产品/里程碑时再排。
 5. **网站统计**：仍无（Cloudflare Web Analytics 需要后台开关或带权限 token），搁置。
