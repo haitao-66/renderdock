@@ -62,7 +62,7 @@ Beta 已开放（免费档 200 渲染/月）。
 - **n8n（服务器版，2026-12-07 上线）**：VPS 上 `infra/n8n/docker-compose.yml`，只绑 127.0.0.1:5678，**访问方式：本地 `ssh -L 5678:127.0.0.1:5678 root@47.236.31.106` 后开 http://localhost:5678**（加密密钥在服务器 `/opt/renderdock/infra/n8n/.env`，未入库）。社区节点已启用，首次使用需在 UI 建 owner 账号再装 `n8n-nodes-renderdock`。本地 n8n（tools/node 里的）已停用可留作备用
 - **中文字体（2026-12-07 修复）**：API 容器已装 `fonts-noto-cjk`，全部模板字体栈加了 "Noto Serif/Sans CJK SC"——中文渲染不再缺字。新字体改动需重建容器才生效
 - **网站评价结论（豆包评测 2026-12-07）**：定位/文案/MCP+n8n 集成获好评；已采纳：首页透出 4 个免费工具、hero 场景条、"Try the free tools" 入口、可靠性区块（真实基准 251ms/0.8s）、中文字体。未采纳（暂缓）：微信 OG 缓存优化、SLA 承诺、用户证言（需要真实用户后再说）；注意其部分批评与事实不符（templates 页有预览图）
-- **Reddit 公开性验证（2026-12-10）**：Reddit API 对数据中心 IP 返回 403（本机代理出口被拦）。验证帖子/评论是否公开，用归档服务 arctic-shift.photon-reddit.com（`/api/posts/ids?ids=`、`/api/comments/ids?ids=`、`/api/comments/search?link_id=`、`/api/comments/search?author=`）——归档只收录公开内容；被过滤器移除的帖子若曾被短暂公开，归档里仍有快照
+- **Reddit 公开性验证（2026-12-10）**：Reddit API 对数据中心 IP 返回 403（本机代理出口被拦）。验证帖子/评论是否公开，用归档服务 arctic-shift.photon-reddit.com（`/api/posts/ids?ids=`、`/api/comments/ids?ids=`、`/api/comments/search?link_id=`、`/api/comments/search?author=`）——归档只收录公开内容；被过滤器移除的帖子若曾被短暂公开，归档里仍有快照。另：Reddit 对匿名访问已全面登录墙（reason=lor2，主页和帖子页未登录均无内容），"无痕窗口验证"路线已失效，只能靠归档 + 登录态自检（old.reddit 登录后看自己主页，被过滤条目有粉红高亮）
 - **服务器部署**：scp 文件到 /opt/renderdock 或让用户 git push 后服务器 pull；docker compose up -d --build
 - **权限边界（重要）**：对外发布类动作（git push、npm publish、目录提交）由**用户点击运行**；代理/隧道搭建不参与（用户已自行搞定，节点地址用 47.236.31.106）
 - **用户偏好**：几乎不亲自操作，能代劳的代劳；发布类给 Run 按钮命令；截图用 OCR 读（Windows 自带 OCR，PowerShell WinRT 脚本）
