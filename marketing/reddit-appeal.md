@@ -13,3 +13,4 @@ I'm a real indie developer in China. Reddit isn't reachable from mainland China,
 ## 申诉日志
 
 - 2026-12-10：确认 shadowban；首次申诉已提交（233 字版文案）。此后每 2-3 天一次、每周最多 3 次，同文案坚持；解封无通知，可用 r/ShadowBan 发测试帖自查。已设 app 定时提醒：每周二/四/六 12:00（首次 12-12），任务名 reddit-appeal-reminder
+- 2026-12-12：定时提醒首次触发（周六）；arctic-shift 归档复查——12-10 之后无任何新公开内容，仍处 shadowban；第 2 轮申诉待提交
