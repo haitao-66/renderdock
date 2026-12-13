@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OG image API: social cards for every post, generated on demand — RenderDock</title>
+<meta name="description" content="One POST request returns a designed 1200×630 social card: title, subtitle, brand, light or dark. No key needed, and easy to wire into an n8n workflow or CMS webhook.">
+<link rel="canonical" href="https://renderdock.dev/blog/og-image-api-social-cards/">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="/">RenderDock</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#demo">Demo</a>
+    <a href="/tools/">Tools</a>
+    <a href="/templates/">Templates</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/docs/">Docs</a>
+    <a class="button button-small" href="/#waitlist">Get early access</a>
+  </nav>
+</header>
+
+<main>
+  <section class="legal">
+    <h1>OG image API: social cards for every post, generated on demand</h1>
+    <p class="last-updated">December 13, 2026</p>
+
+    <p>Share a link without an <code>og:image</code> and the platform fills in a grey rectangle — or worse, crops a screenshot of your homepage. The fix used to be a designer and a template per post. Now it's one HTTP request.</p>
+
+    <p>The RenderDock OG image endpoint returns a designed <strong>1200×630 PNG</strong> — the size X, LinkedIn, Slack, and every chat app expect — with your title, subtitle, brand, and a light or dark theme. No API key, no design tool.</p>
+
+    <h2>One POST, one image</h2>
+
+    <pre><code>curl -X POST https://api.renderdock.dev/v1/tool-og \
+  -H "Content-Type: application/json" \
+  -d '{"title":"How we ship documents from workflows","subtitle":"Markdown in, PDF out","brand":"Acme Blog","style":"dark"}' \
+  -o og-image.png</code></pre>
+
+    <p>Fields: <code>title</code> (up to 140 chars), <code>subtitle</code> (180), <code>brand</code> (40), <code>footer</code> (80), and <code>style</code> — omit it for light, set <code>"dark"</code> for a dark card. Anything you don't set falls back to sensible defaults.</p>
+
+    <h2>Automate it</h2>
+
+    <p>The endpoint is built for pipelines, not just ad-hoc curls. In n8n: a trigger fires when your CMS publishes a post, an HTTP Request node calls the endpoint with the post's title and excerpt, and the binary PNG flows into your storage or CDN node. The same pattern works from any webhook — Zapier, a GitHub Action, a lambda.</p>
+
+    <pre><code>CMS webhook -> HTTP Request (tool-og) -> upload PNG -> set og:image</code></pre>
+
+    <p>Every post ships with a matching card, and nobody touches Figma.</p>
+
+    <h2>Where it comes from</h2>
+
+    <p>The OG generator is one of RenderDock's free browser tools — the same rendering pipeline that powers the Markdown-to-PDF, invoice, and certificate tools. Free to call without a key (rate-limited per IP), and if you're generating documents at volume, the main API adds 200 renders a month on the free tier. <a href="/tools/og/">Try the tool in your browser</a>, or read the <a href="/docs/">docs</a> and wire it into your workflow.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Set in Georgia and Segoe UI. Rendered by RenderDock.</p>
+  <p>© 2026 RenderDock — hello@renderdock.dev</p>
+  <nav class="footer-links" aria-label="Legal">
+    <a href="/tools/">Tools</a>
+    <a href="/templates/">Templates</a>
+    <a href="/blog/">Blog</a>
+    <a href="/terms/">Terms</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/refund/">Refund</a>
+  </nav>
+</footer>
+
+</body>
+</html>
