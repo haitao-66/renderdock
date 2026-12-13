@@ -52,6 +52,7 @@ Beta 已开放（免费档 200 渲染/月）。
 - **PowerShell 空格路径**：所有带空格的路径用引号 + `&` 调用符
 - **UTF-8 BOM**：写 config/json 用 `[IO.File]::WriteAllText + UTF8Encoding($false)`，别用 `Set-Content -Encoding utf8`（坑过 ssh config 和 package.json）
 - **GitHub 推送**：HTTPS 从代理出口被 403（换节点/格式/GCM 全无效）→ 用 SSH over 443（~/.ssh/config：Host github.com → HostName ssh.github.com, Port 443）+ 密钥认证；仓库不配 http.proxy（走 TUN）
+- **gh CLI（2026-12-13 装）**：`D:\VPN\gh\bin\gh.exe`（已加入用户 PATH），登录账号 haitao-66。GitHub API 操作（主题标签等）可用 gh 代劳；本机直连 GitHub 不稳时用 SSH SOCKS 隧道：`ssh -f -N -D 127.0.0.1:1080 root@64.90.0.92` + `HTTPS_PROXY=socks5://127.0.0.1:1080`；.secrets/github-token 权限有限（无 topics），gh 的 token 含 repo 全权限
 - **npm 发布**：走代理 env（HTTPS_PROXY=127.0.0.1:7897 + NPM_CONFIG_USERCONFIG=.secrets/npmrc）；新包先 `npm stage publish` 再网站 Approve（CLI approve 有 bug）
 - **pnpm 12**：构建白名单在 pnpm-workspace.yaml；CI 用 `--ignore-scripts` 安装
 - **模板重建**：改 templates/ 后运行 `& "D:\Cloud code\renderdock\tools\node\node.exe" templates\build.mjs` 重新生成预览（PNG/PDF + 画廊页）
