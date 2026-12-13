@@ -1,7 +1,7 @@
 # RenderDock 项目交接笔记（HANDOFF）
 
 > 用途：换新会话时用 `@docs/HANDOFF.md` 引入，让新会话快速接上下文。
-> 最后更新：2026-11-21
+> 最后更新：2026-12-13
 
 ## 项目是什么
 
@@ -23,7 +23,7 @@ Beta 已开放（免费档 200 渲染/月）。
 
 ## 生产环境
 
-- 服务器：阿里云轻量（新加坡）47.236.31.106，root（密码见 .secrets/server-credentials.txt），SSH 密钥已配（~/.ssh/id_ed25519）
+- 服务器：**雨云（香港五区）64.90.0.92**（2026-12-13 从阿里云迁入，2C2G 流量型 500M/1TB，root 密码见 .secrets/server-credentials.txt，SSH 密钥已配 ~/.ssh/id_ed25519）；旧阿里云 47.236.31.106 观察期保留，12-19 到期前释放（12-18）
 - API：Docker Compose（api/ 目录），宿主 80→容器 8787；Cloudflare 代理 api.renderdock.dev（SSL 模式 Flexible）
 - 网站：Cloudflare Pages（wrangler 部署，token 在 .secrets）
 - 本地 Node 工具链：`renderdock\tools\node\`（24.22.3 + npm/pnpm/npx），系统 node 是 Unity 的不可用
@@ -59,12 +59,12 @@ Beta 已开放（免费档 200 渲染/月）。
 - **免费工具架构**：`tools.renderdock.dev`（子域名用 Pages API 挂：`POST /accounts/{acct}/pages/projects/renderdock/domains`；**注意：DNS 记录不会自动创建**，需再手动 `POST /zones/{zone}/dns_records` 建 CNAME → renderdock.pages.dev（proxied），zone id 见 `832ac6780ea438f95e06748c1b332730`，随后域名状态 pending→active 需几分钟）。工具页直连免密钥端点：`POST /v1/tool-render`（markdown）、`POST /v1/tool-invoice`、`POST /v1/tool-certificate`、`POST /v1/tool-og`（1200×630 PNG，light/dark 两风格；发票/证书/OG 模板服务端持有，客户端只传数据；**Docker 构建上下文已改为仓库根目录**以打包 templates/，本地与容器路径双候选查找）。限流共用：每 IP 3 次/分钟、全局 1000 次/天、CORS 白名单。示例预览图用 `tools/render-*-preview.mjs` 系列重新生成
 - **公开仓库密钥（2026-11-21 踩坑）**：GitHub push protection 会拦截历史提交里的密钥（codex-handoff.md 曾含 OpenRouter key）。修复流程 = 当前文件脱敏指向 `.secrets/` → `git filter-branch --tree-filter` 重写全部未推送提交 → `git push --force-with-lease`；tree-filter 脚本路径**不能含空格**（"Cloud code" 会被拆，复制到无空格路径如 `D:\scrub-secrets.sh` 再跑）。密钥一律只放 `.secrets/`
 - **n8n 节点发布**：独立仓库推 tag（如 0.1.6）触发 Publish 工作流（provenance）；npm OIDC 信任发布者已指向 n8n-nodes-renderdock 仓库
-- **n8n（服务器版，2026-12-07 上线）**：VPS 上 `infra/n8n/docker-compose.yml`，只绑 127.0.0.1:5678，**访问方式：本地 `ssh -L 5678:127.0.0.1:5678 root@47.236.31.106` 后开 http://localhost:5678**（加密密钥在服务器 `/opt/renderdock/infra/n8n/.env`，未入库）。社区节点已启用，首次使用需在 UI 建 owner 账号再装 `n8n-nodes-renderdock`。本地 n8n（tools/node 里的）已停用可留作备用
+- **n8n（服务器版，2026-12-07 上线）**：VPS 上 `infra/n8n/docker-compose.yml`，只绑 127.0.0.1:5678，**访问方式：本地 `ssh -L 5678:127.0.0.1:5678 root@64.90.0.92` 后开 http://localhost:5678**（加密密钥在服务器 `/opt/renderdock/infra/n8n/.env`，未入库）。社区节点已启用，首次使用需在 UI 建 owner 账号再装 `n8n-nodes-renderdock`。本地 n8n（tools/node 里的）已停用可留作备用
 - **中文字体（2026-12-07 修复）**：API 容器已装 `fonts-noto-cjk`，全部模板字体栈加了 "Noto Serif/Sans CJK SC"——中文渲染不再缺字。新字体改动需重建容器才生效
 - **网站评价结论（豆包评测 2026-12-07）**：定位/文案/MCP+n8n 集成获好评；已采纳：首页透出 4 个免费工具、hero 场景条、"Try the free tools" 入口、可靠性区块（真实基准 251ms/0.8s）、中文字体。未采纳（暂缓）：微信 OG 缓存优化、SLA 承诺、用户证言（需要真实用户后再说）；注意其部分批评与事实不符（templates 页有预览图）
 - **Reddit 公开性验证（2026-12-10）**：Reddit API 对数据中心 IP 返回 403（本机代理出口被拦）。验证帖子/评论是否公开，用归档服务 arctic-shift.photon-reddit.com（`/api/posts/ids?ids=`、`/api/comments/ids?ids=`、`/api/comments/search?link_id=`、`/api/comments/search?author=`）——归档只收录公开内容；被过滤器移除的帖子若曾被短暂公开，归档里仍有快照。另：Reddit 对匿名访问已全面登录墙（reason=lor2，主页和帖子页未登录均无内容），"无痕窗口验证"路线已失效，只能靠归档 + 登录态自检（old.reddit 登录后看自己主页，被过滤条目有粉红高亮）
 - **服务器部署**：scp 文件到 /opt/renderdock 或让用户 git push 后服务器 pull；docker compose up -d --build
-- **权限边界（重要）**：对外发布类动作（git push、npm publish、目录提交）由**用户点击运行**；代理/隧道搭建不参与（用户已自行搞定，节点地址用 47.236.31.106）
+- **权限边界（重要）**：对外发布类动作（git push、npm publish、目录提交）由**用户点击运行**；代理/隧道搭建不参与（日常代理走树洞：客户端 GW 已停用，改 FLClash；自建节点在新机 64.90.0.92，大陆直连被 TLS 干扰不可用、出国/服务器间可用，详情见 docs/server-migration.md「代理线路结论」）
 - **用户偏好**：几乎不亲自操作，能代劳的代劳；发布类给 Run 按钮命令；截图用 OCR 读（Windows 自带 OCR，PowerShell WinRT 脚本）
 
 ## 新会话开场建议
