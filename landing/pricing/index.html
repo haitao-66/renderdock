@@ -16,7 +16,7 @@
     <a href="/tools/">Tools</a>
     <a href="/templates/">Templates</a>
     <a href="/pricing/">Pricing</a>
-    <a class="button button-small" href="/#waitlist">Get early access</a>
+    <a class="button button-small" href="/#waitlist">Get a free API key</a>
   </nav>
 </header>
 
@@ -67,15 +67,22 @@
   </section>
 
   <section class="waitlist">
-    <h2>Get early access</h2>
-    <p class="waitlist-note">The beta is open. One email, no spam — just your access details.</p>
+    <h2>Get your free API key</h2>
+    <p class="waitlist-note">200 renders a month, free forever. No credit card. Works with the REST API, the MCP server, and the n8n node.</p>
     <form id="waitlist-form" class="waitlist-form" novalidate>
       <label class="visually-hidden" for="email">Email address</label>
       <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-      <button class="button" type="submit">Get early access</button>
+      <button class="button" type="submit">Get my API key</button>
     </form>
-    <p id="waitlist-error" class="waitlist-error" role="alert" hidden>The signup didn't reach the server. Try again in a moment.</p>
-    <p id="waitlist-done" class="waitlist-done" hidden>You're on the list. We'll email when the beta opens.</p>
+    <p id="waitlist-error" class="waitlist-error" role="alert" hidden></p>
+    <div id="waitlist-done" class="waitlist-done" hidden>
+      <p>Here's your key — copy it now, we can't show it again:</p>
+      <div class="key-box">
+        <code id="key-value"></code>
+        <button class="button button-small" type="button" id="key-copy">Copy</button>
+      </div>
+      <p class="waitlist-note">Use it as <code>Authorization: Bearer …</code>. Start with the <a href="/docs/">API docs</a> or grab a <a href="/templates/">template</a>.</p>
+    </div>
   </section>
 </main>
 

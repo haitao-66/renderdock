@@ -26,37 +26,56 @@
   }
 
   var form = document.getElementById("waitlist-form");
+  if (!form) { return; }
   var error = document.getElementById("waitlist-error");
   var done = document.getElementById("waitlist-done");
+  var keyValue = document.getElementById("key-value");
+  var keyCopy = document.getElementById("key-copy");
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     error.hidden = true;
+    done.hidden = true;
     var email = form.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       form.email.focus();
       return;
     }
-    fetch("https://api.renderdock.dev/v1/waitlist", {
+    fetch("https://api.renderdock.dev/v1/keys", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email })
     })
       .then(function (res) {
-        if (!res.ok) { throw new Error("server said " + res.status); }
-        form.hidden = true;
-        done.hidden = false;
+        return res.json().then(function (data) {
+          if (res.status === 409) {
+            error.hidden = false;
+            error.innerHTML =
+              "That email already has a key — email <a href=\"mailto:hello@renderdock.dev\">hello@renderdock.dev</a> to recover it.";
+            return;
+          }
+          if (!res.ok || !data.key) {
+            throw new Error(data.error || ("server said " + res.status));
+          }
+          keyValue.textContent = data.key;
+          form.hidden = true;
+          done.hidden = false;
+        });
       })
-      .catch(function () {
+      .catch(function (e) {
         error.hidden = false;
         error.innerHTML =
-          "Opening your mail app — send the pre-filled message and you're on the list.";
-        var mailto =
-          "mailto:hello@renderdock.dev?subject=" +
-          encodeURIComponent("RenderDock beta access") +
-          "&body=" +
-          encodeURIComponent("Please add me to the beta waitlist.\n\nEmail: " + email);
-        window.location.href = mailto;
+          "Signup didn't reach the server — try again in a moment, or email " +
+          "<a href=\"mailto:hello@renderdock.dev\">hello@renderdock.dev</a>.";
       });
   });
+
+  if (keyCopy) {
+    keyCopy.addEventListener("click", function () {
+      navigator.clipboard.writeText(keyValue.textContent).then(function () {
+        keyCopy.textContent = "Copied";
+        setTimeout(function () { keyCopy.textContent = "Copy"; }, 2000);
+      });
+    });
+  }
 })();

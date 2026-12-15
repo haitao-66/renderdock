@@ -30,6 +30,12 @@ CREATE TABLE IF NOT EXISTS waitlist (
 );
 `);
 
+/* idempotent migration: self-serve keys record the owner's email */
+const keyCols = db.prepare("PRAGMA table_info(api_keys)").all().map((c) => c.name);
+if (!keyCols.includes("email")) {
+  db.exec("ALTER TABLE api_keys ADD COLUMN email TEXT");
+}
+
 export function hashKey(key) {
   return crypto.createHash("sha256").update(key).digest("hex");
 }
@@ -39,6 +45,19 @@ export function createKey(name = "default", plan = "free", quota = 200) {
   db.prepare(
     "INSERT INTO api_keys (key_hash, name, plan, monthly_quota) VALUES (?, ?, ?, ?)"
   ).run(hashKey(key), name, plan, quota);
+  return key;
+}
+
+export function keyEmailExists(email) {
+  return !!db.prepare("SELECT id FROM api_keys WHERE email = ?").get(email);
+}
+
+/* self-serve signup: one free key per email, owner recorded for quota-upgrade outreach */
+export function createKeyForEmail(email) {
+  const key = "rd_" + crypto.randomBytes(24).toString("base64url");
+  db.prepare(
+    "INSERT INTO api_keys (key_hash, name, plan, monthly_quota, email) VALUES (?, ?, ?, ?, ?)"
+  ).run(hashKey(key), email, "free", 200, email);
   return key;
 }
 

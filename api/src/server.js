@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import { render } from "./renderer.js";
 import { authorize, checkRateLimit, checkQuota } from "./auth.js";
-import { incrementUsage, currentMonth, addWaitlist, waitlistCount } from "./db.js";
+import { incrementUsage, currentMonth, addWaitlist, waitlistCount, keyEmailExists, createKeyForEmail } from "./db.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -202,6 +202,41 @@ app.post("/v1/waitlist", async (req, reply) => {
   }
   const total = addWaitlist(email);
   return { ok: true, waitlist: total };
+});
+
+/* self-serve API key issuance: open, CORS like tools, per-IP hourly limit + daily cap, one key per email */
+app.options("/v1/keys", toolOptions);
+const keyHits = new Map();
+let keyDay = new Date().toISOString().slice(0, 10);
+let keyDayCount = 0;
+app.post("/v1/keys", async (req, reply) => {
+  toolCors(req, reply);
+  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return reply.code(400).send({ error: "invalid email" });
+  }
+  if (keyEmailExists(email)) {
+    return reply
+      .code(409)
+      .send({ error: "this email already has a key — contact hello@renderdock.dev to recover it" });
+  }
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  const hits = (keyHits.get(ip) || []).filter((t) => now - t < 3600000);
+  if (hits.length >= 3) {
+    return reply.code(429).send({ error: "too many keys from this address, try again in an hour" });
+  }
+  const day = new Date().toISOString().slice(0, 10);
+  if (day !== keyDay) { keyDay = day; keyDayCount = 0; }
+  if (keyDayCount >= 100) {
+    return reply.code(429).send({ error: "daily signup limit reached, try again tomorrow" });
+  }
+  hits.push(now);
+  keyHits.set(ip, hits);
+  keyDayCount += 1;
+  const key = createKeyForEmail(email);
+  addWaitlist(email); /* contact list for announcements */
+  return { ok: true, key, plan: "free", quota: 200, docs: "https://renderdock.dev/docs/" };
 });
 
 app.get("/", async () => ({
