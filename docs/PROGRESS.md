@@ -13,7 +13,7 @@
 | 密钥清理 + 历史重写 | 完成 |
 | SEO 博客（9 篇） | 完成（12-13 新增 OG image API 篇并上线） |
 | X 线程 + 博客推广队列（8 条全发） | 完成 |
-| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：X 队列已排 9-10 条待发；豆包任务单 `platform/doubao-tasks/doubao-task-renderdock-cn-01.md` 已投喂豆包，任务「RenderDock中文平台发布任务单」已创建；投喂用 `platform/doubao-tasks/feed-doubao-direct.ps1`（旧脚本会误选豆包隐藏窗口）） |
+| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：中文平台 5 篇已发（CSDN 审核中 / 掘金 ×2 / 知乎 ×2，链接台账 `platform/published-links.md`）；CSDN 文章 2 存草稿待明天发；X 队列 9-10 条待发） |
 | n8n 节点 verified + 上 n8n Cloud | 完成 |
 | HN Show HN 发布 | 完成（但评论被过滤，见遗留问题） |
 | 免费工具 ×4（Markdown/发票/证书/OG） | 完成 |
@@ -38,6 +38,7 @@
 
 - `templates/`（发票/证书/报告/OG 四套 hbs + 样例）、`landing/tools/`（4 个工具页 + 预览图）、`landing/blog/`（8 篇）、`api/src/server.js`（tool-render/tool-invoice/tool-certificate/tool-og/waitlist/count/**keys** 端点）、`api/Dockerfile`（Noto CJK + 模板打包）、`infra/n8n/`（服务器 n8n compose）、`examples/n8n/`（r/n8n 合规工作流）
 - 部署：服务器 `/opt/renderdock`（git pull + docker compose）；站点 wrangler direct upload；`tools.renderdock.dev` 子域名（API 挂载 + 手动 CNAME）
+- 豆包投喂：用 `platform/doubao-tasks/feed-doubao-direct.ps1 -File <任务单.md>`（旧脚本按窗口面积打分会误选豆包隐藏辅助窗口，勿用）；回读 `read-doubao.ps1 -Out`（在 GlyphGuard 的 doubao-tasks 目录）
 - X 发帖脚本：`D:\Cloud code\x-post-list.mjs`（队列 `x-tweets.json` + 状态 `x-posted.json`，8/8 已发完）
 
 ## 遗留问题 / 下一步
