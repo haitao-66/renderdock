@@ -39,7 +39,7 @@
 - `templates/`（发票/证书/报告/OG 四套 hbs + 样例）、`landing/tools/`（4 个工具页 + 预览图）、`landing/blog/`（8 篇）、`api/src/server.js`（tool-render/tool-invoice/tool-certificate/tool-og/waitlist/count/**keys** 端点）、`api/Dockerfile`（Noto CJK + 模板打包）、`infra/n8n/`（服务器 n8n compose）、`examples/n8n/`（r/n8n 合规工作流）
 - 部署：服务器 `/opt/renderdock`（git pull + docker compose）；站点 wrangler direct upload；`tools.renderdock.dev` 子域名（API 挂载 + 手动 CNAME）
 - 豆包投喂：用 `platform/doubao-tasks/feed-doubao-direct.ps1 -File <任务单.md>`（旧脚本按窗口面积打分会误选豆包隐藏辅助窗口，勿用）；回读 `read-doubao.ps1 -Out`（在 GlyphGuard 的 doubao-tasks 目录）
-- X 发帖脚本：`D:\Cloud code\x-post-list.mjs`（队列 `x-tweets.json` + 状态 `x-posted.json`，8/8 已发完）
+- X 发帖脚本：`D:\Cloud code\x-post-list.mjs`（队列 `x-tweets.json` + 状态 `x-posted.json`，10/10 已发完）
 
 ## 遗留问题 / 下一步
 
@@ -50,3 +50,5 @@
 5. **网站统计**：完成（12-15）——自托管 PV 已上线，看数据：`GET /v1/pv/stats?token=<.secrets/stats-token.txt>&days=7`；Cloudflare Web Analytics 不再需要。
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
 7. **x-post 脚本与 X 密码**：`x-chrome-profile` 保留登录态可复用；X 密码建议已改（用户自定）。
+8. **git 积压**：5 个本地提交待推（1c49915 → 1e14f50，营销台账/豆包投喂脚本/PROGRESS 更新）；发布类由用户点 Run：`cd "D:\Cloud code\renderdock"; git push`。
+9. **CSDN 文章 2 验收**：豆包已接指令，明天（12-16）发布草稿（articleId=172505346）；隔夜恢复时回读豆包（`read-doubao.ps1 -Out`），把链接补进 `platform/published-links.md` 并把状态总览该行标完成。
