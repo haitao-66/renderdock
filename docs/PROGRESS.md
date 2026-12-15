@@ -13,7 +13,7 @@
 | 密钥清理 + 历史重写 | 完成 |
 | SEO 博客（9 篇） | 完成（12-13 新增 OG image API 篇并上线） |
 | X 线程 + 博客推广队列（8 条全发） | 完成 |
-| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：X 队列已排 9-10 条待发；豆包任务单 `platform/doubao-tasks/doubao-task-renderdock-cn-01.md` 已备，含掘金无链接/CSDN 带链接变体与 4 天发布顺序） |
+| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：X 队列已排 9-10 条待发；豆包任务单 `platform/doubao-tasks/doubao-task-renderdock-cn-01.md` 已投喂豆包，任务「RenderDock中文平台发布任务单」已创建；投喂用 `platform/doubao-tasks/feed-doubao-direct.ps1`（旧脚本会误选豆包隐藏窗口）） |
 | n8n 节点 verified + 上 n8n Cloud | 完成 |
 | HN Show HN 发布 | 完成（但评论被过滤，见遗留问题） |
 | 免费工具 ×4（Markdown/发票/证书/OG） | 完成 |
