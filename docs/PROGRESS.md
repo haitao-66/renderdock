@@ -7,6 +7,7 @@
 | 任务 | 状态 |
 | --- | --- |
 | 自助 API key 签发（/v1/keys + 首页/定价页表单改版） | 完成（12-15 上线：邮箱即发 key、去重、限流；博客/文档/工具页文案同步） |
+| 网站统计（自托管 PV 埋点 + 报表） | 完成（12-15 上线：/v1/pv 无 cookie 埋点 + /v1/pv/stats 带 STATS_TOKEN 报表，token 在 .secrets/stats-token.txt） |
 | 服务器迁移（阿里云 → 雨云香港五区） | 完成（2026-12-13，观察期至 12-18 后释放旧机；详见 docs/server-migration.md） |
 | 模板包 + /templates 画廊 | 完成 |
 | 密钥清理 + 历史重写 | 完成 |
@@ -44,6 +45,6 @@
 2. **r/n8n 官宣帖**：12-10 复验确认内容合规（AutoMod 确认 Rule 6），但同日 r/ShadowBan 测试确认账号已被全站 shadowban——此前"评论仅 2 条可见"实为 shadowban 所致，不是逐条过滤。重发前提=解封。申诉：reddit.com/appeal，2-3 次/周（文案 `marketing/reddit-appeal.md`）；解封前暂停一切 Reddit 活动，切勿删号/换号（ban evasion 会株连所有身份标识）。
 3. **首批用户跟进**：自助发 key 已上线（12-15），waitlist 表现转为联络名单（发 key 时同时入列）；攒到 5-10 人时发欢迎+付费档介绍邮件（文案 `marketing/beta-invite-email.md`）。
 4. **X 队列已收官**（8/8）；下一条内容建议：等有新产品/里程碑时再排。
-5. **网站统计**：仍无（Cloudflare Web Analytics 需要后台开关或带权限 token），搁置。
+5. **网站统计**：完成（12-15）——自托管 PV 已上线，看数据：`GET /v1/pv/stats?token=<.secrets/stats-token.txt>&days=7`；Cloudflare Web Analytics 不再需要。
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
 7. **x-post 脚本与 X 密码**：`x-chrome-profile` 保留登录态可复用；X 密码建议已改（用户自定）。
