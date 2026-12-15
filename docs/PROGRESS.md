@@ -1,11 +1,12 @@
 # RenderDock 进度记录
 
-> 最后更新：2026-12-13。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
+> 最后更新：2026-12-15。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
 
 ## 状态总览
 
 | 任务 | 状态 |
 | --- | --- |
+| 自助 API key 签发（/v1/keys + 首页/定价页表单改版） | 完成（12-15 上线：邮箱即发 key、去重、限流；博客/文档/工具页文案同步） |
 | 服务器迁移（阿里云 → 雨云香港五区） | 完成（2026-12-13，观察期至 12-18 后释放旧机；详见 docs/server-migration.md） |
 | 模板包 + /templates 画廊 | 完成 |
 | 密钥清理 + 历史重写 | 完成 |
@@ -33,7 +34,7 @@
 
 ## 改动位置
 
-- `templates/`（发票/证书/报告/OG 四套 hbs + 样例）、`landing/tools/`（4 个工具页 + 预览图）、`landing/blog/`（8 篇）、`api/src/server.js`（tool-render/tool-invoice/tool-certificate/tool-og/waitlist/count 端点）、`api/Dockerfile`（Noto CJK + 模板打包）、`infra/n8n/`（服务器 n8n compose）、`examples/n8n/`（r/n8n 合规工作流）
+- `templates/`（发票/证书/报告/OG 四套 hbs + 样例）、`landing/tools/`（4 个工具页 + 预览图）、`landing/blog/`（8 篇）、`api/src/server.js`（tool-render/tool-invoice/tool-certificate/tool-og/waitlist/count/**keys** 端点）、`api/Dockerfile`（Noto CJK + 模板打包）、`infra/n8n/`（服务器 n8n compose）、`examples/n8n/`（r/n8n 合规工作流）
 - 部署：服务器 `/opt/renderdock`（git pull + docker compose）；站点 wrangler direct upload；`tools.renderdock.dev` 子域名（API 挂载 + 手动 CNAME）
 - X 发帖脚本：`D:\Cloud code\x-post-list.mjs`（队列 `x-tweets.json` + 状态 `x-posted.json`，8/8 已发完）
 
@@ -41,7 +42,7 @@
 
 1. **HN 评论过滤（12-10 已定论）**：新节点发无链接评论仍被过滤（dead），账号 karma=-1，同帖高 karma 老账号评论存活 → 账号级过滤，与 IP 无关。处理：评论冷处理几周（不碰评论区），发帖不受影响（Show HN 存活）；几周后发一条普通评论复测。
 2. **r/n8n 官宣帖**：12-10 复验确认内容合规（AutoMod 确认 Rule 6），但同日 r/ShadowBan 测试确认账号已被全站 shadowban——此前"评论仅 2 条可见"实为 shadowban 所致，不是逐条过滤。重发前提=解封。申诉：reddit.com/appeal，2-3 次/周（文案 `marketing/reddit-appeal.md`）；解封前暂停一切 Reddit 活动，切勿删号/换号（ban evasion 会株连所有身份标识）。
-3. **waitlist 跟进**：当前 2 条真实报名；攒到 5-10 人时发 Beta 邀请邮件（文案 `marketing/beta-invite-email.md`）。
+3. **首批用户跟进**：自助发 key 已上线（12-15），waitlist 表现转为联络名单（发 key 时同时入列）；攒到 5-10 人时发欢迎+付费档介绍邮件（文案 `marketing/beta-invite-email.md`）。
 4. **X 队列已收官**（8/8）；下一条内容建议：等有新产品/里程碑时再排。
 5. **网站统计**：仍无（Cloudflare Web Analytics 需要后台开关或带权限 token），搁置。
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "renderdock-landing",
+      "runtimeExecutable": "D:\\Cloud code\\renderdock\\tools\\node\\node.exe",
+      "runtimeArgs": ["D:\\Cloud code\\renderdock\\static-server.js"],
+      "port": 4321
+    }
+  ]
+}
