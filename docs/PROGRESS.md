@@ -13,7 +13,7 @@
 | 密钥清理 + 历史重写 | 完成 |
 | SEO 博客（9 篇） | 完成（12-13 新增 OG image API 篇并上线） |
 | X 线程 + 博客推广队列（8 条全发） | 完成 |
-| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：中文平台 5 篇已发（CSDN 审核中 / 掘金 ×2 / 知乎 ×2，链接台账 `platform/published-links.md`）；CSDN 文章 2 草稿已续投豆包明天发布；X 队列 9-10 条待发） |
+| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：中文平台 5 篇已发（CSDN 审核中 / 掘金 ×2 / 知乎 ×2，链接台账 `platform/published-links.md`）；X 队列已发完 10/10；CSDN 文章 2 草稿已续投豆包明天发布） |
 | n8n 节点 verified + 上 n8n Cloud | 完成 |
 | HN Show HN 发布 | 完成（但评论被过滤，见遗留问题） |
 | 免费工具 ×4（Markdown/发票/证书/OG） | 完成 |
@@ -46,7 +46,7 @@
 1. **HN 评论过滤（12-10 已定论）**：新节点发无链接评论仍被过滤（dead），账号 karma=-1，同帖高 karma 老账号评论存活 → 账号级过滤，与 IP 无关。处理：评论冷处理几周（不碰评论区），发帖不受影响（Show HN 存活）；几周后发一条普通评论复测。
 2. **r/n8n 官宣帖**：12-10 复验确认内容合规（AutoMod 确认 Rule 6），但同日 r/ShadowBan 测试确认账号已被全站 shadowban——此前"评论仅 2 条可见"实为 shadowban 所致，不是逐条过滤。重发前提=解封。申诉：reddit.com/appeal，2-3 次/周（文案 `marketing/reddit-appeal.md`）；解封前暂停一切 Reddit 活动，切勿删号/换号（ban evasion 会株连所有身份标识）。
 3. **首批用户跟进**：自助发 key 已上线（12-15），waitlist 表现转为联络名单（发 key 时同时入列）；攒到 5-10 人时发欢迎+付费档介绍邮件（文案 `marketing/beta-invite-email.md`）。
-4. **X 队列**：新增 2 条待发（自助 key 官宣、OG 工具），`x-post-list.mjs` 一次发一条、建议一天一条。
+4. **X 队列**：已发完 10/10（最新 2 条：自助 key 官宣、OG 工具 https://x.com/HudsonHaitao/status/2132819058601124156）；下一条等新产品/里程碑再排。
 5. **网站统计**：完成（12-15）——自托管 PV 已上线，看数据：`GET /v1/pv/stats?token=<.secrets/stats-token.txt>&days=7`；Cloudflare Web Analytics 不再需要。
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
 7. **x-post 脚本与 X 密码**：`x-chrome-profile` 保留登录态可复用；X 密码建议已改（用户自定）。
