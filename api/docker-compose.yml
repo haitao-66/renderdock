@@ -9,6 +9,7 @@ services:
       - renderdock-data:/app/data
     environment:
       - PORT=8787
+      - STATS_TOKEN=${STATS_TOKEN}
     restart: unless-stopped
 
 volumes:

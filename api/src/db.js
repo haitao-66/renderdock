@@ -28,6 +28,13 @@ CREATE TABLE IF NOT EXISTS waitlist (
   email TEXT NOT NULL UNIQUE,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS pageviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  host TEXT NOT NULL DEFAULT '',
+  path TEXT NOT NULL,
+  ref TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 `);
 
 /* idempotent migration: self-serve keys record the owner's email */
@@ -90,4 +97,21 @@ export function addWaitlist(email) {
 
 export function waitlistCount() {
   return db.prepare("SELECT COUNT(*) AS n FROM waitlist").get().n;
+}
+
+export function recordPageview(host, path, ref) {
+  db.prepare("INSERT INTO pageviews (host, path, ref) VALUES (?, ?, ?)").run(host, path, ref);
+}
+
+export function pageviewStats(days) {
+  const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 19).replace("T", " ");
+  const sinceClause = "created_at >= ?";
+  return {
+    days,
+    total: db.prepare(`SELECT COUNT(*) AS n FROM pageviews WHERE ${sinceClause}`).get(since).n,
+    by_path: db.prepare(`SELECT path, COUNT(*) AS n FROM pageviews WHERE ${sinceClause} GROUP BY path ORDER BY n DESC LIMIT 100`).all(since),
+    by_host: db.prepare(`SELECT host, COUNT(*) AS n FROM pageviews WHERE ${sinceClause} GROUP BY host ORDER BY n DESC`).all(since),
+    by_ref: db.prepare(`SELECT ref, COUNT(*) AS n FROM pageviews WHERE ${sinceClause} GROUP BY ref ORDER BY n DESC LIMIT 30`).all(since),
+    by_day: db.prepare(`SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS n FROM pageviews WHERE ${sinceClause} GROUP BY day ORDER BY day`).all(since),
+  };
 }

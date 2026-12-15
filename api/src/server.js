@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import { render } from "./renderer.js";
 import { authorize, checkRateLimit, checkQuota } from "./auth.js";
-import { incrementUsage, currentMonth, addWaitlist, waitlistCount, keyEmailExists, createKeyForEmail } from "./db.js";
+import { incrementUsage, currentMonth, addWaitlist, waitlistCount, keyEmailExists, createKeyForEmail, recordPageview, pageviewStats } from "./db.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -237,6 +237,43 @@ app.post("/v1/keys", async (req, reply) => {
   const key = createKeyForEmail(email);
   addWaitlist(email); /* contact list for announcements */
   return { ok: true, key, plan: "free", quota: 200, docs: "https://renderdock.dev/docs/" };
+});
+
+/* first-party anonymous pageview tracking: no cookies, no IP storage, bots skipped */
+app.options("/v1/pv", toolOptions);
+const pvHits = new Map();
+const BOT_UA = /bot|crawler|spider|slurp|headless|curl|wget|python-requests|uptimerobot|monitoring/i;
+app.post("/v1/pv", async (req, reply) => {
+  toolCors(req, reply);
+  const ua = req.headers["user-agent"] || "";
+  if (BOT_UA.test(ua)) return reply.code(204).send();
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  const hits = (pvHits.get(ip) || []).filter((t) => now - t < 60000);
+  if (hits.length >= 120) {
+    return reply.code(429).send({ error: "too many requests" });
+  }
+  const host = typeof req.body?.host === "string" ? req.body.host.slice(0, 100) : "";
+  const path = typeof req.body?.path === "string" ? req.body.path.slice(0, 300) : "";
+  if (!path.startsWith("/")) return reply.code(400).send({ error: "invalid path" });
+  let ref = "";
+  try {
+    ref = new URL(typeof req.body?.ref === "string" ? req.body.ref : "").hostname;
+  } catch {}
+  hits.push(now);
+  pvHits.set(ip, hits);
+  recordPageview(host, path, ref.slice(0, 100));
+  return reply.code(204).send();
+});
+
+/* traffic report; token from STATS_TOKEN env so the numbers stay private */
+app.get("/v1/pv/stats", async (req, reply) => {
+  const token = process.env.STATS_TOKEN;
+  if (!token || req.query.token !== token) {
+    return reply.code(401).send({ error: "unauthorized" });
+  }
+  const days = Math.min(Math.max(Number(req.query.days) || 7, 1), 90);
+  return pageviewStats(days);
 });
 
 app.get("/", async () => ({
