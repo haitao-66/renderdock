@@ -50,5 +50,5 @@
 5. **网站统计**：完成（12-15）——自托管 PV 已上线，看数据：`GET /v1/pv/stats?token=<.secrets/stats-token.txt>&days=7`；Cloudflare Web Analytics 不再需要。
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
 7. **x-post 脚本与 X 密码**：`x-chrome-profile` 保留登录态可复用；X 密码建议已改（用户自定）。
-8. **git 积压**：5 个本地提交待推（1c49915 → 1e14f50，营销台账/豆包投喂脚本/PROGRESS 更新）；发布类由用户点 Run：`cd "D:\Cloud code\renderdock"; git push`。
+8. **git**：已清（12-17 全部推送至 dedb8ca，含 doubao-mcp 桥提交；本地与 origin/main 同步、无积压）。
 9. **CSDN 文章 2 验收（12-17 完成 ✅）**：12-16 未发出（仍留在草稿箱）；12-17 01:18 豆包桥投喂续投任务单（`platform/doubao-tasks/doubao-task-renderdock-cn-02-followup.md`），1 分 58 秒完成——草稿 172505346 原 ID 发布，提示「发布成功！正在审核中」，后台已入已发布分组（发布时间 2026-12-17 01:19:31，列表计数 全部 5 / 已发布 5 / 审核中未通过 0 / 草稿箱 1），标题/正文链接/两段代码块核对通过；公网 URL https://blog.csdn.net/weixin_52811155/article/details/172505346 。同期复核 CSDN 文章 1 已过审发布（阅读 204、赞 2、藏 2）。链接已补进 `platform/published-links.md`。
