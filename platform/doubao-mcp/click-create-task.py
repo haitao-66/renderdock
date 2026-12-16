@@ -1,0 +1,71 @@
+# -*- coding: utf-8 -*-
+"""Click the 'new work task' button over CDP and dump the resulting view.
+Run: venv\\Scripts\\python.exe click-create-task.py
+"""
+import json
+import sys
+import time
+
+from doubao_client_mcp.cdp_client import DoubaoCDP, CDPError
+
+CLICK_JS = """
+(() => {
+  const el = document.querySelector('[data-testid="create_office_task_button"]');
+  if (!el) return JSON.stringify({ok: false, msg: 'button not found'});
+  el.click();
+  return JSON.stringify({ok: true});
+})()
+"""
+
+DUMP_JS = """
+(() => {
+  const out = {title: document.title, url: location.href};
+  out.editors = Array.from(document.querySelectorAll('[contenteditable="true"]')).map(e => {
+    const r = e.getBoundingClientRect();
+    return {ph: (e.getAttribute('placeholder') || e.getAttribute('data-placeholder') || '').slice(0, 80),
+            rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+            cls: (typeof e.className === 'string' ? e.className : '').slice(0, 80)};
+  });
+  const hits = [];
+  const seen = new Set();
+  for (const el of document.querySelectorAll('*')) {
+    const t = (el.innerText || '').trim();
+    if (!t || t.length > 60 || !/发消息|创建任务|描述|输入|上传|附件|参考|任务/.test(t)) continue;
+    if (el.children.length > 8) continue;
+    const tid = el.getAttribute('data-testid') || '';
+    const key = el.tagName + '|' + t + '|' + tid;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const r = el.getBoundingClientRect();
+    if (r.width < 5 || r.height < 5) continue;
+    hits.push({tag: el.tagName, text: t, testid: tid,
+               rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]});
+    if (hits.length >= 80) break;
+  }
+  out.hits = hits;
+  return JSON.stringify(out);
+})()
+"""
+
+def main():
+    db = DoubaoCDP()
+    try:
+        db.connect()
+    except CDPError as e:
+        print("CONNECT_FAILED: %s" % e)
+        return 1
+    try:
+        r = db.ev(CLICK_JS)
+        print("CLICK: %s" % r)
+        time.sleep(1.8)
+        raw = db.ev(DUMP_JS)
+        print(json.dumps(json.loads(raw), ensure_ascii=False, indent=1))
+    except Exception as e:
+        print("FAILED: %s" % e)
+        return 1
+    finally:
+        db.close()
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

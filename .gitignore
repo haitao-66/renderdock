@@ -12,3 +12,5 @@ mcp/test/output/
 .wrangler/
 
 infra/n8n/.env
+platform/doubao-mcp/venv/
+platform/doubao-mcp/shot1.*
