@@ -1,6 +1,6 @@
 # RenderDock 进度记录
 
-> 最后更新：2026-12-15。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
+> 最后更新：2026-12-17。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
 
 ## 状态总览
 
@@ -13,7 +13,7 @@
 | 密钥清理 + 历史重写 | 完成 |
 | SEO 博客（9 篇） | 完成（12-13 新增 OG image API 篇并上线） |
 | X 线程 + 博客推广队列（8 条全发） | 完成 |
-| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 进行中（12-15：中文平台 5 篇已发（CSDN 审核中 / 掘金 ×2 / 知乎 ×2，链接台账 `platform/published-links.md`）；X 队列已发完 10/10；CSDN 文章 2 草稿已续投豆包明天发布） |
+| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 完成（12-15：中文平台 5 篇已发；**12-17 01:19 CSDN 文章 2 补发成功**（草稿 172505346，提示「发布成功！正在审核中」，后台已入已发布分组）；X 队列 10/10；链接台账 `platform/published-links.md`） |
 | n8n 节点 verified + 上 n8n Cloud | 完成 |
 | HN Show HN 发布 | 完成（但评论被过滤，见遗留问题） |
 | 免费工具 ×4（Markdown/发票/证书/OG） | 完成 |
@@ -51,4 +51,4 @@
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
 7. **x-post 脚本与 X 密码**：`x-chrome-profile` 保留登录态可复用；X 密码建议已改（用户自定）。
 8. **git 积压**：5 个本地提交待推（1c49915 → 1e14f50，营销台账/豆包投喂脚本/PROGRESS 更新）；发布类由用户点 Run：`cd "D:\Cloud code\renderdock"; git push`。
-9. **CSDN 文章 2 验收**：豆包已接指令，明天（12-16）发布草稿（articleId=172505346）；隔夜恢复时回读豆包（`read-doubao.ps1 -Out`），把链接补进 `platform/published-links.md` 并把状态总览该行标完成。
+9. **CSDN 文章 2 验收（12-17 完成 ✅）**：12-16 未发出（仍留在草稿箱）；12-17 01:18 豆包桥投喂续投任务单（`platform/doubao-tasks/doubao-task-renderdock-cn-02-followup.md`），1 分 58 秒完成——草稿 172505346 原 ID 发布，提示「发布成功！正在审核中」，后台已入已发布分组（发布时间 2026-12-17 01:19:31，列表计数 全部 5 / 已发布 5 / 审核中未通过 0 / 草稿箱 1），标题/正文链接/两段代码块核对通过；公网 URL https://blog.csdn.net/weixin_52811155/article/details/172505346 。同期复核 CSDN 文章 1 已过审发布（阅读 204、赞 2、藏 2）。链接已补进 `platform/published-links.md`。
