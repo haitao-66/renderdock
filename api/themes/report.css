@@ -29,10 +29,11 @@ html, body {
 }
 
 .markdown-body {
-  font-family: Georgia, "Times New Roman", "Noto Serif CJK SC", "Songti SC", "SimSun", "Microsoft YaHei", serif;
+  font-family: Georgia, "Times New Roman", "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Nastaliq Urdu", "Noto Serif CJK SC", "Songti SC", "SimSun", "Microsoft YaHei", serif;
   font-size: 10.5pt;
   line-height: 1.65;
   color: #1c1a16;
+  overflow-wrap: anywhere;
 }
 
 .markdown-body h1 {
@@ -78,8 +79,9 @@ html, body {
 
 .markdown-body blockquote {
   margin: 1em 0;
-  padding: 0.1em 0 0.1em 1.1em;
-  border-left: 3px solid #2e46a5;
+  padding-block: 0.1em;
+  padding-inline-start: 1.1em;
+  border-inline-start: 3px solid #2e46a5;
   color: #5c574c;
   font-style: italic;
 }
@@ -88,17 +90,19 @@ html, body {
 
 .markdown-body ul, .markdown-body ol {
   margin: 0.5em 0 0.9em;
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
 }
 
 .markdown-body li { margin: 0.22em 0; }
 
 .markdown-body code {
-  font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+  font-family: Consolas, "Cascadia Code", "Courier New", "Noto Sans Arabic", monospace;
   font-size: 9pt;
   background: #f3f1ea;
   border: 1px solid #e6e2d6;
   padding: 0.05em 0.32em;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .markdown-body pre {
@@ -106,7 +110,10 @@ html, body {
   border: 1px solid #e3dfd3;
   padding: 0.9em 1.1em;
   margin: 1em 0;
-  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+  text-align: left;
   page-break-inside: avoid;
 }
 
@@ -127,18 +134,20 @@ html, body {
 }
 
 .markdown-body th {
-  font-family: "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif;
+  font-family: "Segoe UI", "Noto Sans Arabic", "Noto Sans CJK SC", Arial, sans-serif;
   font-size: 8.5pt;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   color: #5c574c;
   border-bottom: 2px solid #1c1a16;
-  padding: 0.4em 0.7em 0.4em 0;
+  padding-block: 0.4em;
+  padding-inline: 0 0.7em;
 }
 
 .markdown-body td {
   border-bottom: 1px solid #d9d4c7;
-  padding: 0.45em 0.7em 0.45em 0;
+  padding-block: 0.45em;
+  padding-inline: 0 0.7em;
 }
 
 .markdown-body hr {
@@ -150,4 +159,37 @@ html, body {
 .markdown-body img {
   max-width: 100%;
   page-break-inside: avoid;
+}
+
+.markdown-body .contains-task-list {
+  list-style: none;
+  padding-inline-start: 1.6em;
+}
+
+.markdown-body .task-list-item-checkbox {
+  margin-block: 0;
+  margin-inline: -1.3em 0.45em;
+  vertical-align: -0.08em;
+  accent-color: #2e46a5;
+}
+
+.markdown-body .footnotes {
+  font-size: 9pt;
+  color: #5c574c;
+}
+
+.markdown-body .footnotes-list {
+  padding-inline-start: 1.4em;
+}
+
+.markdown-body .footnote-ref {
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.markdown-body .footnote-ref a,
+.markdown-body .footnote-backref {
+  border-bottom: none;
+  text-decoration: none;
 }

@@ -2,6 +2,8 @@ import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import path from "node:path";
 import MarkdownIt from "markdown-it";
+import footnote from "markdown-it-footnote";
+import taskLists from "markdown-it-task-lists";
 import Handlebars from "handlebars";
 import { assertPublicUrl } from "./security.js";
 
@@ -10,7 +12,61 @@ const DEFAULT_THEME = "report";
 const MAX_CONCURRENT = 3;
 const GOTO_TIMEOUT_MS = 15_000;
 
-const md = new MarkdownIt({ html: false, linkify: true, typographer: true });
+const md = new MarkdownIt({ html: false, linkify: true, typographer: true })
+  .use(footnote)
+  .use(taskLists);
+
+const BIDI_BLOCKS = new Set([
+  "paragraph_open",
+  "heading_open",
+  "blockquote_open",
+  "bullet_list_open",
+  "ordered_list_open",
+  "list_item_open",
+  "td_open",
+  "th_open",
+]);
+
+const RTL_CHAR = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Adlam}\p{Script=Samaritan}\p{Script=Mandaic}]/u;
+const LETTER_CHAR = /\p{L}/u;
+
+function firstStrongDir(text) {
+  for (const ch of text) {
+    if (RTL_CHAR.test(ch)) return "rtl";
+    if (LETTER_CHAR.test(ch)) return "ltr";
+  }
+  return null;
+}
+
+function inlineText(token) {
+  let out = "";
+  for (const child of token.children || []) {
+    if (child.type === "text" || child.type === "code_inline" || child.type === "image") {
+      out += child.content;
+    }
+  }
+  return out;
+}
+
+md.core.ruler.push("bidi_dir", (state) => {
+  const stack = [];
+  for (const token of state.tokens) {
+    if (token.type === "inline") {
+      if (stack.length) stack[stack.length - 1].parts.push(inlineText(token));
+    } else if (token.nesting === 1) {
+      stack.push({ token, parts: [] });
+    } else if (token.nesting === -1) {
+      const frame = stack.pop();
+      if (!frame) continue;
+      const text = frame.parts.join("");
+      if (BIDI_BLOCKS.has(frame.token.type)) {
+        const dir = firstStrongDir(text);
+        if (dir) frame.token.attrSet("dir", dir);
+      }
+      if (stack.length) stack[stack.length - 1].parts.push(text);
+    }
+  }
+});
 
 /* ---------- small helpers ---------- */
 
