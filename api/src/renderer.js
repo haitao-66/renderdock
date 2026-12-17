@@ -129,7 +129,7 @@ export async function urlToPdf(rawUrl, opts = {}) {
     try {
       await page.goto(parsed.href, { waitUntil: "networkidle", timeout: GOTO_TIMEOUT_MS });
       await page.emulateMedia({ media: "print" });
-      return page.pdf({
+      return await page.pdf({
         format: opts.paper || "A4",
         printBackground: true,
         preferCSSPageSize: true,
@@ -152,7 +152,7 @@ export async function urlToPng(rawUrl, opts = {}) {
       await page.goto(parsed.href, { waitUntil: "networkidle", timeout: GOTO_TIMEOUT_MS });
       await page.setViewportSize({ width: opts.width || 1280, height: opts.height || 900 });
       await page.emulateMedia({ media: "screen" });
-      return page.screenshot({ fullPage: true, type: "png" });
+      return await page.screenshot({ fullPage: true, type: "png" });
     } finally {
       await page.close();
     }
