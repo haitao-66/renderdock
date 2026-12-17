@@ -38,6 +38,9 @@ curl -X POST http://127.0.0.1:8787/v1/render \
   -H "Content-Type: application/json" \
   -d '{"markdown": "# Hello", "format": "pdf"}' -o out.pdf
 
+# Regression suite (self-contained; spawns isolated API servers + temp DBs)
+node test/regression.mjs         # or: npm test
+
 # MCP server (needs the API running + a key)
 cd mcp
 npm install
