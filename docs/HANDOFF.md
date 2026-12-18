@@ -1,7 +1,7 @@
 # RenderDock 项目交接笔记（HANDOFF）
 
 > 用途：换新会话时用 `@docs/HANDOFF.md` 引入，让新会话快速接上下文。
-> 最后更新：2026-12-13
+> 最后更新：2026-12-18
 
 ## 项目是什么
 
@@ -23,7 +23,7 @@ Beta 已开放（免费档 200 渲染/月）。
 
 ## 生产环境
 
-- 服务器：**雨云（香港五区）64.90.0.92**（2026-12-13 从阿里云迁入，2C2G 流量型 500M/1TB，root 密码见 .secrets/server-credentials.txt，SSH 密钥已配 ~/.ssh/id_ed25519）；旧阿里云 47.236.31.106 观察期保留，12-19 到期前释放（12-18）
+- 服务器：**雨云（香港五区）64.90.0.92**（2026-12-13 从阿里云迁入，2C2G 流量型 500M/1TB，root 密码见 .secrets/server-credentials.txt，SSH 密钥已配 ~/.ssh/id_ed25519）；旧阿里云 47.236.31.106 已于 2026-12-18 退订释放（观察期收尾完成：迁移密钥已清）
 - API：Docker Compose（api/ 目录），宿主 80→容器 8787；Cloudflare 代理 api.renderdock.dev（SSL 模式 Flexible）
 - 网站：Cloudflare Pages（wrangler 部署，token 在 .secrets）
 - 本地 Node 工具链：`renderdock\tools\node\`（24.22.3 + npm/pnpm/npx），系统 node 是 Unity 的不可用

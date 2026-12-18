@@ -1,6 +1,6 @@
 # RenderDock 进度记录
 
-> 最后更新：2026-12-17。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
+> 最后更新：2026-12-18。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
 
 ## 状态总览
 
@@ -8,12 +8,12 @@
 | --- | --- |
 | 自助 API key 签发（/v1/keys + 首页/定价页表单改版） | 完成（12-15 上线：邮箱即发 key、去重、限流；博客/文档/工具页文案同步） |
 | 网站统计（自托管 PV 埋点 + 报表） | 完成（12-15 上线：/v1/pv 无 cookie 埋点 + /v1/pv/stats 带 STATS_TOKEN 报表，token 在 .secrets/stats-token.txt） |
-| 服务器迁移（阿里云 → 雨云香港五区） | 完成（2026-12-13，观察期至 12-18 后释放旧机；详见 docs/server-migration.md） |
+| 服务器迁移（阿里云 → 雨云香港五区） | 完成（2026-12-13 迁移；**2026-12-18 观察期收尾完成**：新机复查 healthz 200 / 站点 200 / waitlist 3；旧机停 x-ui + 删 migrate_key + 新机 authorized_keys 清迁移公钥（剩本机 `haitao0209@outlook.com` 1 行）；旧机未到期不能「释放」→ 用户走退订管理**已退订释放**（47.236.31.106 不可达）；详见 docs/server-migration.md） |
 | 模板包 + /templates 画廊 | 完成 |
 | 密钥清理 + 历史重写 | 完成 |
 | SEO 博客（9 篇） | 完成（12-13 新增 OG image API 篇并上线） |
 | X 线程 + 博客推广队列（8 条全发） | 完成 |
-| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 完成（12-15：中文平台 5 篇已发；**12-17 01:19 CSDN 文章 2 补发成功**（草稿 172505346，提示「发布成功！正在审核中」，后台已入已发布分组）；X 队列 10/10；链接台账 `platform/published-links.md`） |
+| 内容推广第二轮（X 2 条 + 中文平台 2 篇教程） | 完成（12-15：中文平台 5 篇已发；12-17 01:19 CSDN 文章 2 补发成功；**12-18 复核：文章 2 带链接版审核未通过（「广告 - 营销推广」）→ 09:49 按用户决定改无链接版原 ID 重提，提示「发布成功！正在审核中」，后台待审核**；其余 4 篇已发布：CSDN 文章 1 阅读 204/赞 2/藏 2、掘金 2 篇已过审、知乎 2 篇已发；X 队列 10/10；链接台账 `platform/published-links.md`） |
 | n8n 节点 verified + 上 n8n Cloud | 完成 |
 | HN Show HN 发布 | 完成（但评论被过滤，见遗留问题） |
 | 免费工具 ×4（Markdown/发票/证书/OG） | 完成 |
@@ -51,4 +51,4 @@
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
 7. **x-post 脚本与 X 密码**：`x-chrome-profile` 保留登录态可复用；X 密码建议已改（用户自定）。
 8. **git**：已清（12-17 全部推送至 dedb8ca，含 doubao-mcp 桥提交；本地与 origin/main 同步、无积压）。
-9. **CSDN 文章 2 验收（12-17 完成 ✅）**：12-16 未发出（仍留在草稿箱）；12-17 01:18 豆包桥投喂续投任务单（`platform/doubao-tasks/doubao-task-renderdock-cn-02-followup.md`），1 分 58 秒完成——草稿 172505346 原 ID 发布，提示「发布成功！正在审核中」，后台已入已发布分组（发布时间 2026-12-17 01:19:31，列表计数 全部 5 / 已发布 5 / 审核中未通过 0 / 草稿箱 1），标题/正文链接/两段代码块核对通过；公网 URL https://blog.csdn.net/weixin_52811155/article/details/172505346 。同期复核 CSDN 文章 1 已过审发布（阅读 204、赞 2、藏 2）。链接已补进 `platform/published-links.md`。
+9. **CSDN 文章 2（12-18 最新：无链接版原 ID 重提，待审核）**：①12-18 09:41 豆包只读复核确认 12-17 发布的带链接版**审核未通过**，编辑页弹窗原文「广告 - 营销推广」（无申诉/修改建议入口；列表计数 全部 5 / 已发布 4 / 审核中未通过 1 / 草稿箱 1；数据 阅读 178 / 藏 1）②用户决定按 GlyphGuard 先例改无链接版重提：09:49 投喂豆包任务单（`platform/doubao-tasks/doubao-task-renderdock-cn-02-nolink.md`，6 分 46 秒），原 ID 172505346 上只改 5 处 URL 为纯文本（renderdock.dev / renderdock.dev/templates / tools.renderdock.dev / renderdock.dev/pricing / renderdock.dev/docs），curl 代码块内 api.renderdock.dev 保留，标题/原创/pdf 标签/其他设置未动，摘要残留旧链接已清空由系统按新正文重提（"只改正文"外唯一动作）；提交提示「发布成功！正在审核中」，后台列表状态「待审核」；编辑器统计 字数 1067→1009、行数 36 不变；首次粘贴丢换行已撤销重粘。报告见 `platform/doubao-tasks/doubao-report-renderdock-cn-02-review.txt`、`doubao-report-renderdock-cn-02-reject-reason.txt`、`doubao-report-renderdock-cn-02-nolink.txt`。**1-2 天后复核结果**（若再被拒待定；公网 URL 不变）。

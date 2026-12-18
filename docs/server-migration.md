@@ -1,7 +1,7 @@
 # RenderDock 服务器迁移：阿里云轻量 → 雨云（月付试用）
 
 > 创建：2026-12-12。决策：先月付试雨云，试用通过后再考虑年付（续费同价 7 折，可叠新购券至 5.6 折）。
-> 状态：**已迁移完成（2026-12-13）**，观察期至 12-18，随后释放阿里云旧机
+> 状态：**已完成（2026-12-13 迁移；2026-12-18 观察期收尾，旧阿里云 47.236.31.106 已退订释放）**
 
 ## 现状（迁出侧）
 
@@ -79,6 +79,6 @@
 - [x] xray 代理节点处置（已随迁新机并验证配置正确；大陆直连被干扰属线路问题，见上文结论）
 - [x] 雨云购机后 root 密码/密钥（已完成：root 密码 + 本机 id_ed25519 公钥）
 - [x] 代理客户端迁移（GW 停用 → FLClash + 树洞订阅，2026-12-13 完成）
-- [ ] 观察期（至 12-18）：waitlist/tool-render/n8n 隧道全验证后释放阿里云（**已设 Windows 提醒任务 RenderDock-Release-Aliyun，12-18 10:00**）
-- [ ] 清理：旧机 /root/.ssh/migrate_key（一次性迁移密钥）、新机 /root/.ssh/authorized_keys 里对应的 pub 行（观察期结束后做）
+- [x] 观察期（至 12-18）复查与收尾（12-18 全部完成）：新机健康（api.renderdock.dev/healthz 200、官网 200、waitlist 计数 3）；Cloudflare DNS 核验 `api.renderdock.dev` A → 64.90.0.92（proxied）、renderdock.dev / tools → Pages，无记录指向旧机；旧机停 x-ui + 删 `/root/.ssh/migrate_key`（用户 Run 执行，`systemctl is-active x-ui` = inactive，migrate_key 已删）；新机 authorized_keys 删迁移公钥行（迁移公钥 comment `root@iZt4n86du9xbim92fpc3uwZ`，备份 `authorized_keys.bak-20261218`，现剩 1 行 `haitao0209@outlook.com`）；旧机未到期「释放」报「不可操作实例」（释放仅对已过期实例开放）→ 用户改走「费用与成本 → 退订管理 → 资源退订」**已退订**，实例已释放（47.236.31.106:22 不可达）；Windows 提醒任务 RenderDock-Release-Aliyun（10:00 一次性弹窗）与 10:30 应用内一次性任务已处理（后者已禁用）
+- [x] 清理定位（12-18）：迁移公钥行 = 新机 `/root/.ssh/authorized_keys` 第 2 行（comment `root@iZt4n86du9xbim92fpc3uwZ`）；旧机 hostname 已核验 `iZt4n86du9xbim92fpc3uwZ`
 - [ ] 试用期后是否转年付（7 折约 ¥255-319/年，续费同价）

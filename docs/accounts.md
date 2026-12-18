@@ -7,7 +7,7 @@
 | # | 网站 | 账号/身份 | 功能 | 状态 |
 | --- | --- | --- | --- | --- |
 | 1 | cloudflare.com（Cloudflare） | haitao0209@outlook.com | 域名注册（renderdock.dev）、DNS 管理、网站托管（Pages）、CDN 与 HTTPS、邮箱转发（hello@ → Outlook） | ✅ 正常 |
-| 2 | aliyun.com（阿里云国内站） | 你的支付宝实名 | 云服务器（轻量应用服务器，新加坡 47.236.31.106），跑生产渲染 API | ✅ 运行中（约 ¥56/月） |
+| 2 | aliyun.com（阿里云国内站） | 你的支付宝实名 | 云服务器（轻量应用服务器，新加坡 47.236.31.106），跑生产渲染 API | 已退订释放（2026-12-18；生产已迁至雨云 64.90.0.92） |
 | 3 | npmjs.com（npm） | 用户名 renderdock | 包发布平台：@renderdock/mcp、n8n-nodes-renderdock | ✅ 正常 |
 | 4 | github.com（GitHub） | 用户名 haitao-66 | 代码仓库（renderdock、n8n-nodes-renderdock）、CI/发布管道、目录上架的身份验证 | ✅ 正常 |
 | 5 | paddle.com（Paddle） | 你本人（个人主体） | 收款平台（MoR），代缴全球税，客户付款入口 | ✅ 已激活 + 提现信息已填（2026-11-20） |

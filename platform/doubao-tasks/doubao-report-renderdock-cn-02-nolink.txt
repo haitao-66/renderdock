@@ -1,0 +1,28 @@
+# 豆包报告：CSDN 文章 2 无链接版原 ID 重提（RenderDock MCP 篇）
+
+> 执行：豆包任务单 `doubao-task-renderdock-cn-02-nolink.md`，2026-12-18 09:49 投喂，用时 6 分 46 秒
+
+- 是否已在原 ID 172505346 上编辑并重新提交：是（同一篇文章，未新建，ID 未变）
+- 提交后页面提示原文：「发布成功！正在审核中」（跳转到 /mp_blog/creation/success/172505346）
+- 后台列表状态与计数：状态 **待审核**；全部 (5) / 已发布 (4) / 审核中未通过 (1) / 回收站 (0) / 草稿箱 (1)
+- 文章链接：https://blog.csdn.net/weixin_52811155/article/details/172505346
+- 提交前全文 `http` 搜索：命中 1 处，位于 curl 代码块 `curl -X POST https://api.renderdock.dev/v1/render \`
+- 标题 / 类型 / 标签核对：通过——标题仍为《让 AI Agent 直接产出排版 PDF：RenderDock MCP 服务实战》（41/100），类型「原创」选中，标签仍为 pdf，可见范围「全部可见」、默认模板、多平台发布「否」均未改动
+- 是否遇到卡点：无（未出现验证码、发文额度提示，登录态正常）
+
+## 改动明细（只动链接，其余一字未改）
+
+| 原文 | 改后 |
+| --- | --- |
+| 官网 renderdock.dev（https://renderdock.dev）输入邮箱即得 | 官网 renderdock.dev 输入邮箱即得 |
+| 模板包（https://renderdock.dev/templates/） | 模板包（renderdock.dev/templates） |
+| 在线工具（https://tools.renderdock.dev） | 在线工具（tools.renderdock.dev） |
+| （https://renderdock.dev/pricing/） | （renderdock.dev/pricing） |
+| 文档见 https://renderdock.dev/docs/。 | 文档见 renderdock.dev/docs/。 |
+
+- 编辑器统计：字数 1067 → 1009，行数 36 → 36（段落空行结构原样保留）
+- 备注：
+  1. 任务单里「3 个代码块」是笔误，实际 2 个（MCP JSON 配置、curl 示例），均完整、围栏配对正常。
+  2. 发布弹窗的摘要字段残留旧版内容（含 3 个 renderdock 链接），豆包将摘要清空（0/256），提交后由系统按新正文自动提取 256 字——「只改正文」之外唯一动作。
+  3. 本机 Chrome/Edge 的 CSDN 未登录，实际用豆包内置浏览器里已登录的账号（weixin_52811155）完成。
+  4. 提交过程插曲：首次粘贴时换行丢失（行数 36→3），豆包撤销后重新 Ctrl+A 粘贴，行数恢复 36 后再提交。
