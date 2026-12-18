@@ -45,7 +45,7 @@
 
 1. **HN 评论过滤（12-10 已定论）**：新节点发无链接评论仍被过滤（dead），账号 karma=-1，同帖高 karma 老账号评论存活 → 账号级过滤，与 IP 无关。处理：评论冷处理几周（不碰评论区），发帖不受影响（Show HN 存活）；几周后发一条普通评论复测。
 2. **r/n8n 官宣帖**：12-10 复验确认内容合规（AutoMod 确认 Rule 6），但同日 r/ShadowBan 测试确认账号已被全站 shadowban——此前"评论仅 2 条可见"实为 shadowban 所致，不是逐条过滤。重发前提=解封。申诉：reddit.com/appeal，2-3 次/周（文案 `marketing/reddit-appeal.md`）；解封前暂停一切 Reddit 活动，切勿删号/换号（ban evasion 会株连所有身份标识）。
-3. **首批用户跟进**：自助发 key 已上线（12-15），waitlist 表现转为联络名单（发 key 时同时入列）；攒到 5-10 人时发欢迎+付费档介绍邮件（文案 `marketing/beta-invite-email.md`）。
+3. **首批用户跟进**：自助发 key 已上线（12-15），waitlist 表现转为联络名单（发 key 时同时入列）；攒到 5-10 人时发欢迎+付费档介绍邮件（文案 `marketing/beta-invite-email.md`）。**12-18 进展**：首位自助注册用户 `pjrrenderdock4907@fastmesh.dev`（12-17 13:18 UTC 领 key，已用 5 次渲染；waitlist 同时入列）；12-18 已用 haitao0209@outlook.com 发出欢迎邮件（已注册用户版，基于 beta-invite-email.md，含 $19/月付费档预告）；waitlist 共 3 条（另 2 条为 12-08 的 silas.i.2026@proton.me、mailbox.dune+…@lifo.ai）。站点 PV 统计（12-15 上线）4 天 38 次浏览，来源以直接访问为主（Bing 1）。
 4. **X 队列**：已发完 10/10（最新 2 条：自助 key 官宣、OG 工具 https://x.com/HudsonHaitao/status/2132819058601124156）；下一条等新产品/里程碑再排。
 5. **网站统计**：完成（12-15）——自托管 PV 已上线，看数据：`GET /v1/pv/stats?token=<.secrets/stats-token.txt>&days=7`；Cloudflare Web Analytics 不再需要。
 6. **服务器内存**：2GB 现在跑 API + Chromium + n8n，变慢就该升 4GB。
