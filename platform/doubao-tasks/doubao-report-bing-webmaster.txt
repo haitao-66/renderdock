@@ -1,0 +1,21 @@
+# 豆包报告：Bing Webmaster Tools 添加 renderdock.dev + 验证 + 提交 sitemap（2026-12-18）
+
+> 任务单：doubao-task-bing-01/02/03/04/05；登录：用户先在豆包内置浏览器登录 Microsoft 账号 haitao0209@outlook.com
+
+## 结果
+
+- 站点添加：`https://renderdock.dev/` 已加入（Not verified → 后续验证）
+- GSC 导入尝试：完成 Google OAuth（juhaitao36@gmail.com，允许 bing.com 访问 Search Console 数据）后，Bing 提示 `we didn't find any sites from GSC` → 未导入成功（GSC 域名资源刚验证，Bing 未读到）
+- 验证方式（Bing 给出）：
+  - CNAME：name `df1d43b34ac479df56e7612b893eba88` → value `verify.bing.com`（未用）
+  - HTML Meta Tag：`<meta name="msvalidate.01" content="FCCBEF6C23D98680BD041CDA31989F63" />`（采用）
+  - XML File：BingSiteAuth.xml（下载链接需 Bing 登录，curl 返回 401，未用）
+- 采用 HTML Meta Tag：标签已加入 `landing/index.html` `<head>` 并部署（Pages 部署 `c1454ac3`，线上核对存在）
+- Verify 过程：第一次点 Verify 页面跳回后台首页（**实际已成功**）；重新进面板第二次重试弹出 `Error : Unexpected error occurred`（假象，非未找到标签）
+- 状态确认（任务 05，查 Bing 后台 globalinfo 接口）：
+  - `IsVerified: true`、`RoleList: ["Owner"]`、`VerificationMethod: 0 (HTML Meta Tag)`
+  - `FirstSuccessfullyVerified: 2026-12-18T03:49:15.5895617Z`、`LastSuccessfullyVerified: 2026-12-18T03:49:15.589678+00:00`
+- Sitemaps 列表：
+  - Sitemap URL：https://renderdock.dev/sitemap.xml ｜ Last submit 12/18/2026 ｜ Last crawl - ｜ Status `Submitted` ｜ 另显示 Processing（URLs discovered 待处理）
+  - Known sitemaps 1、Sitemaps with errors 0、Sitemaps with warnings 0
+- 备注：不要删首页的 `msvalidate.01` meta 标签（删了会掉验证）；新站点数据 Bing 提示最长 48 小时处理
