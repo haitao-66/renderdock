@@ -1,0 +1,17 @@
+# 豆包报告：GSC 验证 renderdock.dev + 提交 sitemap；Bing Webmaster 检查（2026-12-18，用时 3 分 15 秒）
+
+## 任务 A：Google Search Console ✅ 验证成功 + sitemap 提交成功
+
+- 登录账号：juhaitao36@gmail.com
+- 所有权验证：进入 renderdock.dev（網域資源）后页面显示「已自動驗證擁有權」；驗證方法「網域名稱供應商」；页面提示原文：「為了保持驗證狀態，請勿移除 DNS 記錄。 為避免驗證失效，建議你在「設定 > 擁有權驗證」中新增多種驗證方法」
+- Sitemap 提交：第一次只填短路径 `sitemap.xml` 被拒（弹窗原文「Sitemap 位址無效」/「請輸入你網站中 Sitemap 的有效路徑。」）；改用完整 URL 后成功
+- 提交 URL：https://renderdock.dev/sitemap.xml
+- 弹窗原文：「已成功提交 Sitemap」；「Google 將定期處理這個 Sitemap 並檢查有無變更。如果日後發現任何問題，我們將會通知你。」
+- 后台表格（原文）：Sitemap https://renderdock.dev/sitemap.xml ｜ 類型 Sitemap ｜ 已送出 2026 年 12 月 18 日 ｜ 上次讀取時間 2026 年 12 月 18 日 ｜ 狀態 成功 ｜ 探索到網頁 22 ｜ 影片 0
+
+## 任务 B：Bing Webmaster Tools ⛔ 卡在登录页（未登录）
+
+- 访问 /webmasters/home 被自动重定向回公开介绍页 /webmasters/about?from=home → 判断未登录
+- 点「Sign In」弹出「Please sign in / Choose an account convenient to you」，三个选项：Microsoft / Google / Facebook
+- 按约束未点击任何账号、未尝试登录；站点添加、验证、sitemap 提交均未进行，无 DNS 验证记录值
+- 后续：需在豆包内置浏览器完成 Microsoft 或 Google 账号授权登录后再做（Google 账号 juhaitao36@gmail.com 已在豆包浏览器登录）

@@ -1,0 +1,9 @@
+# 豆包报告：GSC 添加 renderdock.dev 域名资源并取回 DNS TXT 值（2026-12-18，用时 3 分 2 秒）
+
+- 登录账号：Haitao Ju（juhaitao36@gmail.com）
+- 原有资源：无（资源下拉搜索「找不到相符資源」）
+- 新建：域名资源 renderdock.dev；验证方式「任何 DNS 供應商」→ 記錄類型 TXT (建議)
+- TXT 记录值原文：google-site-verification=XqNGer1fOvKuPkpGJ8XNzW5xNRsgfDn1molzS-utie8（共 68 字符；主机/名称为根域 @，即 renderdock.dev）
+- 是否点了验证：否（停留在验证页）
+- 备注：页面提示「DNS 變更可能需要一些時間才會生效…」；另有 Cloudflare.com 一键授权备选（未选用）
+- 后续：用户 Run 本地脚本在 Cloudflare 添加 TXT（record id 7f812f0b43eeec68aebfa1397f0c5a7d）；dns.google 确认可解析
