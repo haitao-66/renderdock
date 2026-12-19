@@ -1,0 +1,269 @@
+￼
+￼
+豆包工作
+￼
+￼
+￼
+￼
+￼
+新工作任务
+Ctrl N
+￼
+新对话
+Ctrl Shift K
+￼
+工作台
+￼
+￼
+AI 创作
+￼
+￼
+定时任务
+Ctrl Shift T
+￼
+￼
+插件 · 技能
+Ctrl Shift S
+￼
+￼
+资料库
+Ctrl Shift D
+￼
+￼
+更多
+￼
+项目
+￼
+￼
+￼
+创建新项目
+最近
+￼
+RenderDock SEO收录数据只读核查
+￼
+￼
+RenderDock CSDN文章B发布任务
+￼
+￼
+软水机美容养颜种草
+￼
+￼
+小红书店铺上架他人商品
+￼
+￼
+n8n/Dify介绍
+￼
+￼
+RenderDock 中文文章访问状态与数据只读复核
+￼
+￼
+RenderDock中文发布03只读复核
+￼
+￼
+RenderDock中文平台发布任务单03相关文件内容
+￼
+￼
+确认Bing Webmaster Tools中renderdock.dev的验证状态
+￼
+￼
+Bing用HTML Meta Tag完成验证+提交sitemap
+￼
+￼
+新对话
+￼
+￼
+打开Bing Webmaster Tools登录选择框并停住
+￼
+￼
+GSC验证renderdock.dev并提交sitemap及Bing Webmaster Tools操作
+￼
+￼
+Google Search Console 添加 renderdock.dev 域名资源并取回 DNS TXT 验证值
+￼
+￼
+新对话
+￼
+￼
+CSDN文章2无链接版编辑提交任务
+￼
+￼
+查看CSDN文章审核未通过拒绝原因（只读）
+￼
+￼
+复核CSDN文章2（RenderDock MCP篇）最终审核状态
+￼
+￼
+主对话
+￼
+小程序盈利类型分析
+￼
+￼
+补发CSDN草稿文章2
+￼
+￼
+知乎文章发布任务
+￼
+￼
+￼
+￼
+￼
+今日签到领 200 额度
+额度可用于完成工作任务
+立即签到
+￼
+净水设备~涛哥
+￼
+标准套餐
+￼
+￼
+￼
+RenderDock SEO收录数据只读核查
+AI 生成可能有误 请核实
+￼
+￼
+￼
+￼
+￼
+￼
+新建标签页
+￼
+￼
+豆包任务单：RenderDock SEO 收录数据只读核查（2026-12-19）
+执行者：豆包（用内置浏览器的已登录账号只读查看）
+背景：2026-12-18 已完成 Google Search Console 域名资源验证与 sitemap 提交（当时：状态成功、探索到 22 页）；Bing Webmaster Tools 站点验证成功并提交 sitemap（当时：Submitted / Processing、URLs discovered 待处理）。今天（提交约 1 天后）只读复查两家收录进展。
+约束：全程只读，不要点击任何提交 / 验证 / 删除 / 设置类按钮，不要修改任何配置。遇到登录失效（被跳到登录页）、验证码或任何验证：停下并如实汇报，不要尝试登录或绕过。
+任务 A：Bing Webmaster Tools（https://www.bing.com/webmasters，账号 haitao0209@outlook.com）
+1. 打开 https://www.bing.com/webmasters，进入站点 https://renderdock.dev/ 的后台。
+2. 进入左侧「Sitemaps」页，抄录表格每列原文：Sitemap URL、Last submit、Last crawl、Status（Submitted / Processing / Success 等）、URLs discovered（数字），以及页面上的 Known sitemaps / Sitemaps with errors 等计数。如果仍显示 Processing 或数字为空，如实记录，可等 30 秒刷新再看一次。
+3. 如果仪表盘首页能看到收录数据（Crawled URLs / Indexed URLs / Impressions 等），也抄录原文数字；看不到就写「未显示」。
+4. 不要点 Submit sitemap、不要改任何设置。
+任务 B：Google Search Console（https://search.google.com/search-console，账号 juhaitao36@gmail.com）
+1. 打开 https://search.google.com/search-console ，进入资源 renderdock.dev（网域资源）。
+2. 左侧「Sitemaps」：抄录 sitemap 行原文：Sitemap 地址、已送出日期、上次读取时间、状态、探索到网页数。
+3. 左侧「索引 → 网页 / 页面」（索引涵盖范围）：抄录汇总数字与主要状态（例如：已建立索引 X 页；未建立索引 Y 页及主要原因原文）。
+4. 如页面显示「效果」（Performance）：抄录过去 7 天（或默认区间）的点击次数、曝光次数原文数字；若提示数据不足（如「正在收集数据」/ 无数据）如实记录。
+5. 只读，不要点任何「请求索引」「提交」「验证」等按钮。
+完成后汇报格式
+• 日期时间：
+• Bing 站点后台是否可达：是 / 否（否→说明卡在哪）
+• Bing Sitemaps 表格原文（URL / Last submit / Last crawl / Status / URLs discovered）：
+• Bing 其他可见收录数字（如有）：
+• GSC 资源是否可达：是 / 否
+• GSC Sitemaps 行原文：
+• GSC 索引（网页）汇总原文：
+• GSC 效果数据原文（如可见）：
+• 是否遇到登录失效 / 验证码 / 异常：
+展开全部
+共用时 4 分 16 秒
+核查完成，全程只读，未点击任何提交 / 验证 / 删除 / 设置类按钮。以下为复查结果：
+RenderDock SEO 收录数据只读核查报告（2026-12-19）
+日期时间： 2026 年 12 月 19 日 星期六 13:26（北京时间，CST, UTC+8）
+任务 A：Bing Webmaster Tools
+• Bing 站点后台是否可达： 是。已登录状态（右上角头像缩写 HJ），站点 https://renderdock.dev/ 已在后台选中；未出现登录页跳转或验证码。
+• Bing Sitemaps 表格原文（列：Sitemap URL / Last submit / Last crawl / Status / URLs discovered）：
+表格
+￼
+￼
+￼
+Sitemap URL
+Last submit
+Last crawl
+Status
+URLs discovered
+https://renderdock.dev/sitemap.xml（类型 Sitemap）
+12/18/2026（徽标 Submitted）
+12/18/2026
+Success
+22
+• 页面计数（原文）：
+◦ Known sitemaps：1
+◦ Sitemaps with errors：0
+◦ Sitemaps with warnings：0
+◦ Total URLs discovered：22
+◦ 表格：1 row（已提交后刷新复核一次，结果一致）
+• Bing 其他可见收录数字： 首页仪表盘未显示 Crawled URLs / Indexed URLs / Impressions 等任何收录数字，原文提示："Your data and reports are being processed and it may take upto 48 hours to reflect."；Search Performance 页同样未显示曝光 / 点击数据，原文："Please check back in 48 hours while we prepare the data for your site."
+任务 B：Google Search Console
+• GSC 资源是否可达： 是。已登录账号 Haitao Ju (juhaitao36@gmail.com)，资源 renderdock.dev（网域资源 sc-domain:renderdock.dev）；未出现登录失效或验证码。
+• GSC Sitemaps 行原文（列：Sitemap / 類型 / 已送出 / 上次讀取時間 / 狀態 / 系統探索到的網頁 / 系統探索到的影片）：
+表格
+￼
+￼
+￼
+Sitemap
+類型
+已送出
+上次讀取時間
+狀態
+系統探索到的網頁
+系統探索到的影片
+https://renderdock.dev/sitemap.xml
+Sitemap
+2026 年 12 月 18 日
+2026 年 12 月 18 日
+成功
+22
+0
+• GSC 索引（网页 / 網頁索引狀態）汇总原文： 尚未生成汇总数字。页面原文提示："資料處理中，請等約一天後再返回查看"；" 網頁未編入索引的原因 " 表格为空，无「已建立索引 X 页 / 未建立索引 Y 页」及原因条目。
+• GSC 效果数据原文（成效报表，区间 7 天，搜尋類型：網頁 (文字)，上次更新時間：3 小時前）：
+◦ 總點擊次數：0
+◦ 曝光總數：3
+◦ 平均點閱率：0%
+◦ 平均排序：8
+◦ 熱門查詢項目：無資料
+◦ 图表仅含 2026/12/17 一天数据；（默认「3 個月」区间数字相同：点击 0、曝光 3、CTR 0%、平均排序 8）
+◦ 概述页另见：網頁搜尋總點擊次數：0 次；HTTPS 良好 9 / 需要改善 0；核心網頁指標「無資料」；強化項目「尚未採用任何強化項目」。
+异常情况
+• 是否遇到登录失效 / 验证码 / 异常： 否。两家后台均保持登录，未跳转登录页，未出现人机验证；全程未修改任何配置。
+小结： 与昨日（12/18）相比，Bing 侧 sitemap 状态已由 Submitted/Processing 变为 Success，已发现 22 个 URL、0 错误 0 警告；GSC 侧 sitemap 状态 成功、探索到 22 页，但索引覆盖报表与性能明细仍在数据处理中，索引页数 / 未收录原因尚未出数，效果端目前仅 3 次曝光、0 点击。建议约 24–48 小时后再复查两家的索引与收录明细。
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+本地电脑
+￼
+￼
+￼
+项目
+￼
+￼
+按需确认
+￼
+￼
+技能
+￼
+￼
+￼
+插件
+￼
+￼
+￼
+自动
+￼
+￼
+￼
+￼
+发消息或创建任务... / 使用技能 @ 添加资料
+￼
+￼
+Notifications alt+T
+Notifications alt+T
+Notifications alt+T
+Notifications alt+T
+￼
+￼
