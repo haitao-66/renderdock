@@ -40,7 +40,13 @@ const channels = [
     slug: 'n8n',
     lang: 'en',
     eyebrow: 'From the n8n community',
-    note: 'Using n8n? Drop rendering into any workflow with the verified community node n8n-nodes-renderdock (n8n Cloud + self-hosted).',
+    note: 'Using n8n? Drop document rendering into any workflow with the verified community node n8n-nodes-renderdock (n8n Cloud + self-hosted).',
+    h1: 'Workflow in.<br>Branded PDF out.',
+    sub: 'RenderDock is the document layer for n8n: turn form submissions, spreadsheets, feeds, and API data into invoices, certificates, and reports — saved and emailed straight from your workflow.',
+    usecases: 'Invoices · Certificates · Monthly reports · RSS digests · Web page archives',
+    actions: `<a class="button" href="#waitlist">Get a free API key</a>
+      <a class="text-link" href="https://youtu.be/RUginIbuRw8">Watch the 4-min tutorial</a>
+      <a class="text-link" href="/templates/">Browse template packs</a>`,
   },
   {
     slug: 'hn',
@@ -86,14 +92,14 @@ const page = (c) => `<!doctype html>
 <main>
   <section class="hero">
     <p class="from-eyebrow">${c.eyebrow}</p>
-    <h1>Drafts in.<br>Documents out.</h1>
-    <p class="hero-sub">RenderDock turns Markdown, HTML, and JSON into production-quality PDFs and screenshots through one API — built for AI agents and automations.</p>
+    <h1>${c.h1 || 'Drafts in.<br>Documents out.'}</h1>
+    <p class="hero-sub">${c.sub || 'RenderDock turns Markdown, HTML, and JSON into production-quality PDFs and screenshots through one API — built for AI agents and automations.'}</p>
     <p class="from-note">${c.note}</p>
-    <p class="hero-usecases">AI reports · Invoices &amp; certificates · Dynamic OG images · Web page screenshots</p>
+    <p class="hero-usecases">${c.usecases || 'AI reports · Invoices &amp; certificates · Dynamic OG images · Web page screenshots'}</p>
     <p class="hero-actions">
-      <a class="button" href="#waitlist">Get a free API key</a>
+      ${c.actions || `<a class="button" href="#waitlist">Get a free API key</a>
       <a class="text-link" href="/tools/">Try the free tools — no signup</a>
-      <a class="text-link" href="/templates/">Browse template packs</a>
+      <a class="text-link" href="/templates/">Browse template packs</a>`}
     </p>
   </section>
 
