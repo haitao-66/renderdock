@@ -1,6 +1,6 @@
 # RenderDock 进度记录
 
-> 最后更新：2026-12-20。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
+> 最后更新：2026-12-21。新会话读本文 + `docs/HANDOFF.md` 即可接上下文。
 
 ## 状态总览
 
@@ -58,3 +58,5 @@
 11. **中文内容分发续（12-19）**：**CSDN 文章 B 已发布**——任务单 `platform/doubao-tasks/doubao-task-renderdock-cn-05-csdn-b.md`（无链接版，http 核对仅 curl 块内 2 处）→ 豆包 9 分 36 秒完成：《网页截图 API 实战：不跑浏览器，一个请求截整页 PNG》13:19:36 发布，articleId **172742975**（原创，标签 自动化/前端/python，分类专栏跳过；后台 全部 7 / 已发布 7 / 审核中未通过 0 / 草稿箱 1；发布提示「发布成功！正在审核中」；公网匿名 curl 521 安全验证拦截，以豆包登录态为准；报告 `doubao-report-renderdock-cn-05-csdn-b.txt`）；此前 12-18 12:25 已复核 CSDN 文章 2 无链接版过审发布；`platform/published-links.md` 已同步。待办：~~CSDN 文章 C~~（已 12-20 发布，见下条）；掘金受限约 12-21 后只读复查；n8n 模板 01 带 YouTube 教程（https://youtu.be/RUginIbuRw8）已重提 **UNDER REVIEW 2026-12-19**（详见工作区 `docs/PROGRESS.md`）。
 
 12. **中文内容分发收尾（12-20）**：**CSDN 文章 C 已发布**——任务单 `platform/doubao-tasks/doubao-task-renderdock-cn-06-csdn-c.md`（无链接版，http 核对 0 处）→ 豆包 2 分 42 秒完成：《HTML 转 PDF：自己搭 Puppeteer 还是买 API？算一笔真实成本账》11:11:09 发布，articleId **172787781**（原创，标签 pdf/后端/架构，分类专栏跳过；发布提示「发布成功！正在审核中」，后台 全部 8 / 已发布 8 / 审核中未通过 0 / 草稿箱 1；正文 33 行/888 字逐字核对通过；公网 curl 200、标题一致；报告 `doubao-report-renderdock-cn-06-csdn-c.txt`）；`platform/published-links.md` 已同步。**中文线收官**：CSDN 5 篇全上线（12-15 n8n 流水线、12-17 MCP、12-18 模板包、12-19 网页截图 API、12-20 成本账）、知乎 5 篇、掘金 3 篇（另 2 篇受限/未通过）。
+
+13. **周一例常复查 + Zara 推荐语上线（12-21）**：①Zara Shafiq 12-21 03:00 回信确认推荐语位置与引文（「That looks great, please go ahead and ship it. The spot between the demo and the free tools is just right.」）→ 首页「From a tester」区块（landing/index.html + styles.css，引语原话 + 署名 Zara Shafiq, QA engineer），commit `6a7b441` 已推送 origin/main；**Cloudflare Pages 正式站部署被 auto mode 拦，待用户放行**（预览分支 testimonial-preview 已核对）。②豆包只读复查（任务单 `doubao-task-renderdock-weekly-check-01.md`，4 分 11 秒，报告 `doubao-report-renderdock-weekly-check-01.txt`）：CSDN 文章 C 确认已发布（带「高质量」标记，阅读 307 / 赞 2 / 评论 0 / 藏 7）；掘金—文章管理 全部 7 / 已发布 6 / 审核中 0 / 未通过 1，B 仍「未通过」（1 展现 / 0 阅读），消息中心仅 2 条 10 天前旧通知、无限制类通知，草稿箱 2 条（C 草稿 + Unity 旧稿），草稿 C 编辑页「发布」按钮可见可用、无任何限制提示（三页全文检索「限制 / 封禁 / 违规 / 异常 / 申诉 / 禁止 / 冻结」无命中）→ 解限需一次实际发布才能定论；Bing sitemap Success / Last submit 12-18 / Last crawl 12-18 / URLs discovered 22，Search Performance 0 点击 0 曝光，Indexed URLs No data available；GSC sitemap 成功、探索 22；**索引：已建立索引 28（12-19 为 22），未建立索引 5（noindex 2 / 404 2 / 重定向 1）**；效果 点击 0 / 曝光 7 / CTR 0% / 平均排序 6（区间 2026/12/17–12/19，热门查询 renderdock 0 点击 / 1 曝光）。`platform/published-links.md` 已同步。
