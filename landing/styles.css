@@ -317,6 +317,29 @@ main > section + section {
   margin: auto 0 0;
 }
 
+/* ---------- testimonial ---------- */
+
+.testimonial-quote {
+  margin: 0;
+  max-width: 46rem;
+}
+
+.testimonial-quote p {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+
+.testimonial-quote footer {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.testimonial-quote footer::before {
+  content: "— ";
+}
+
 /* ---------- ways ---------- */
 
 h2 {
